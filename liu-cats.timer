@@ -1,0 +1,8 @@
+[Unit]
+Description=LIU day and night
+[Timer]
+OnCalendar=*-*-* 07,19:00:00
+AccuracySec=1s
+Persistent=true
+[Install]
+WantedBy=timers.target

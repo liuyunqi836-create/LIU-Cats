@@ -1,0 +1,7 @@
+[Unit]
+Description=LIU cat desktop theme
+[Service]
+Type=oneshot
+ExecStart=/bin/bash %h/.local/share/liu-cats/switch.sh
+[Install]
+WantedBy=default.target
