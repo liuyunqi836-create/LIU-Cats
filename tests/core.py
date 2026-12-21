@@ -23,3 +23,8 @@ with tempfile.TemporaryDirectory() as t:
     assert periods(dict(DEFAULT,day='22:00',night='06:00'),'01:00')==('day','day')
     assert periods(dict(DEFAULT,mode='day'),'22:00')==('day','day')
     assert units(DEFAULT)['liu-os.timer'].count('OnCalendar')==2
+    from engine.wall import choose,add,size
+    name=add('day',ROOT/'day.png')
+    assert name==add('day',ROOT/'day.png')
+    assert size(choose(DEFAULT,'day',(1920,1080)))==(1672,941)
+    assert choose(dict(DEFAULT,profile='visual',wallpaper_mode='dynamic'),'day').suffix=='.xml'
