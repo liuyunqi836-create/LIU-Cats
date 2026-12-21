@@ -1,0 +1,100 @@
+"""User-only settings transactions. None represents an unset user value."""
+import copy, fcntl, json, os, tempfile, time
+from pathlib import Path
+from gi.repository import Gio, GLib
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = Path.home()
+BASE = Path(os.getenv('XDG_CONFIG_HOME', HOME/'.config'))/'liu-os'
+STATE = Path(os.getenv('XDG_STATE_HOME', HOME/'.local/state'))/'liu-os'
+CONFIG = BASE/'settings.json'
+DEFAULT = dict(version=1, mode='auto', day='07:00', night='19:00', profile='lite',
+               wallpapers={'day':'','night':''}, wallpaper_mode='static',
+               wallpaper_day='', wallpaper_night='', profiles={
+                   k:dict(blur=b, animations=a, radius=r, opacity=o)
+                   for k,b,a,r,o in [('lite',False,False,0,95),('balanced',True,True,12,72),('visual',True,True,30,52)]})
+I='org.gnome.desktop.interface'
+B='org.gnome.desktop.background'
+D='org.gnome.shell.extensions.dash-to-dock'
+L='org.gnome.desktop.screensaver'
+ALLOWED={I:'gtk-theme color-scheme icon-theme cursor-theme enable-animations',
+         B:'picture-uri picture-uri-dark picture-options', L:'picture-uri',
+         D:'background-color background-opacity custom-background-color transparency-mode dock-position extend-height'}
+
+def init():
+    if os.geteuid()==0: raise PermissionError('拒绝 root')
+    os.umask(0o077)
+    for d in (BASE,STATE):
+        d.mkdir(parents=True,exist_ok=True)
+        if d.is_symlink() or d.stat().st_uid!=os.getuid() or d.stat().st_mode & 0o022:
+            raise PermissionError(d)
+    lock=open(STATE/'lock','a')
+    fcntl.flock(lock,fcntl.LOCK_EX)
+    return lock
+
+def read(p, default=None):
+    if p.is_symlink(): raise PermissionError(p)
+    return json.loads(p.read_text()) if p.exists() else copy.deepcopy(default)
+
+def write(p,data,exclusive=False):
+    if p.is_symlink(): raise PermissionError(p)
+    with tempfile.NamedTemporaryFile(dir=p.parent,mode='w',delete=False) as f:
+        json.dump(data,f,indent=2,ensure_ascii=False,allow_nan=False)
+        f.flush()
+        os.fsync(f.fileno())
+    tmp=Path(f.name)
+    try:
+        if exclusive: os.link(tmp,p)
+        else: tmp.replace(p)
+    finally: tmp.unlink(missing_ok=True)
+
+def setting(name):
+    schema,key=name.split('/')
+    if key not in ALLOWED[schema].split(): raise ValueError(name)
+    source=Gio.SettingsSchemaSource.get_default().lookup(schema,True)
+    if not source or not source.has_key(key): raise ValueError(name)
+    return Gio.Settings.new(schema),key
+
+def current(keys):
+    values={}
+    for name in keys:
+        s,k=setting(name)
+        v=s.get_user_value(k)
+        values[name]=None if v is None else v.unpack()
+    return values
+
+def put(name,value):
+    s,k=setting(name)
+    if not s.is_writable(k): raise PermissionError(name)
+    if value is None: s.reset(k)
+    else:
+        v=GLib.Variant(s.get_value(k).get_type_string(),value)
+        if not s.set_value(k,v): raise ValueError(name)
+    Gio.Settings.sync()
+    if current([name])[name]!=value: raise RuntimeError(name)
+
+def transaction(cfg,target,hook=lambda:None):
+    before=current(target)
+    old=read(CONFIG)
+    snap=dict(config=old,values=before)
+    original=STATE/'original.json'
+    if not original.exists(): write(original,snap,True)
+    journal=STATE/'pending.json'
+    record=dict(before=snap,after=dict(config=cfg,values=target))
+    write(journal,record,True)
+    changed=[]
+    try:
+        for key,value in target.items():
+            if before[key]!=value:
+                changed.append(key)
+                put(key,value)
+        if cfg!=old: write(CONFIG,cfg)
+        hook()
+    except Exception:
+        for key in reversed(changed):
+            if current([key])[key]==target[key]: put(key,before[key])
+        if old is None: CONFIG.unlink(missing_ok=True)
+        else: write(CONFIG,old)
+        journal.rename(STATE/f'failed-{time.time_ns()}.json')
+        raise
+    journal.replace(STATE/'last.json')
