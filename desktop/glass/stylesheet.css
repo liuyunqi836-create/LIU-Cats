@@ -12,6 +12,8 @@
 .liu-day .message .message-body { color: #173451; }
 .liu-day .message:hover { background-color: #b7dafa; }
 .liu-day.liu-motion #panel .panel-button { transition-duration: 120ms; }
+.liu-day #panel .panel-button#panelActivities .workspace-dot { background-color: #173451; }
+.liu-day .message .message-source-title { color: #173451; }
 .liu-night #panel { background-color: rgba(19,35,54,0.91); color: #e5f1ff; }
 .liu-night #panel .panel-button { color: #e5f1ff; }
 .liu-night #panel .panel-button:hover { background-color: rgba(167,214,255,0.13); }
@@ -25,3 +27,5 @@
 .liu-night .message .message-body { color: #e5f1ff; }
 .liu-night .message:hover { background-color: #152640; }
 .liu-night.liu-motion #panel .panel-button { transition-duration: 120ms; }
+.liu-night #panel .panel-button#panelActivities .workspace-dot { background-color: #e5f1ff; }
+.liu-night .message .message-source-title { color: #e5f1ff; }
