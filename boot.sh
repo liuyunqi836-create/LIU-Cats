@@ -1,5 +1,6 @@
 #!/bin/bash
 set -eu
+[[ ${1:-} == undo || ${1:-} == reviewed-vm-only ]] || { echo "Boot deployment blocked in V0.2"; exit 1; }
 cd "$(dirname "$0")"
 [[ $EUID == 0 ]] || { echo 'Run with sudo'; exit 1; }
 p=/usr/share/plymouth/themes/liu-cats

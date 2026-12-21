@@ -1,10 +1,13 @@
 set -eu
+[[ $EUID != 0 ]] || exit 1
+cd "$(dirname "$0")"
+for file in "$HOME"/.config/systemd/user/liu-cats.{timer,service}; do [[ ! -e $file && ! -L $file ]] || exit 1; done
 dir=$HOME/.local/share/liu-cats
 units=$HOME/.config/systemd/user
 mkdir -p "$units" "$HOME/.local/share"
 mkdir "$dir"
 cp day.png night.png switch.sh "$dir/"
-cp liu-cats.timer liu-cats.service "$units/"
+for name in liu-cats.timer liu-cats.service; do (set -C; cat "$name" > "$units/$name"); done
 restore=$dir/restore.sh
 echo 'set -e
 systemctl --user disable --now liu-cats.timer liu-cats.service' > "$restore"

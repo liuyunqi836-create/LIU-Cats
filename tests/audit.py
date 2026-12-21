@@ -17,7 +17,7 @@ class Audit(unittest.TestCase):
         self.home = Path(tmp.name)
         self.env = dict(HOME=tmp.name, PATH=tmp.name, LC_ALL='C',
                         GSETTINGS_BACKEND='memory', DBUS_SESSION_BUS_ADDRESS='disabled:')
-        for tool in ('mkdir', 'cp', 'cat'):
+        for tool in ('mkdir', 'cp', 'cat', 'dirname'):
             (self.home / tool).symlink_to('/usr/bin/' + tool)
         for tool in ('systemctl', 'dconf', 'gsettings', 'gnome-extensions'):
             self.stub(tool, 'echo "$0 $*" >> "$HOME/calls"')
@@ -66,12 +66,11 @@ class Audit(unittest.TestCase):
         self.assertTrue(restore.exists())
 
     def test_known_collision(self):
-        # Reproducing the defect is not a safety pass. Reverse expectation after fixing.
         unit = self.home / '.config/systemd/user/liu-cats.timer'
         unit.parent.mkdir(parents=True)
         unit.write_text('existing fixture')
-        self.shell('install.sh')
-        self.assertEqual(unit.read_bytes(), (ROOT / unit.name).read_bytes())
+        self.shell('install.sh', ok=False)
+        self.assertEqual(unit.read_text(), 'existing fixture')
 
     def test_partial_failure(self):
         self.stub('gsettings', 'exit 1')

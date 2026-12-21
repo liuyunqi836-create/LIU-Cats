@@ -1,4 +1,6 @@
 set -eu
+[[ $EUID != 0 ]] || exit 1
+cd "$(dirname "$0")"
 d=$HOME/.local/share/liu-cats
 e=$HOME/.local/share/gnome-shell/extensions/liu-glass@liu.local
 mkdir -p "$(dirname "$e")"
