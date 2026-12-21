@@ -1,3 +1,31 @@
+# LIU OS V0.3 · 开发验证中
+
+从 b6ae59e 创建 feature/liu-os-desktop-v03，主分支、宿主部署、启动链和系统认证未改动。默认 Lite，静态双猫。当前开发成果尚未通过发布验收。
+
+- 定时器事务与配置关联，重复恢复、故障注入、V0.2 已有配置保留有测试。
+- Ubuntu Dock 与 GTK 位置、多屏、隐藏设置，顶部品牌菜单、原生指示器、通知样式、可选矢量图标在隔离桌面运行。
+- Files 沿用 Nautilus。锁屏仅集成原生背景。登录标志是独立可选模块，仅离线检查。已有机器上的双猫 GDM 布局未打包进普通安装。
+- [实测矩阵](TEST_REPORT.md) · [性能与分组](docs/LIU_OS_PERFORMANCE.md) · [未关闭风险](KNOWN_ISSUES.md) · [最简设计](docs/LIU_OS_MINIMAL_DESIGN.md)
+
+## 开发提交
+
+- 0b6ccfb recovery: retain unit intent until settings commit and preserve prior configuration
+- a7104b6 design: generate day and night Shell styles from shared colors and metrics
+- 4d017e4 dock: reuse Ubuntu Dock, detect installed launchers and expose placement, intelligent hide and outputs
+- 3f03e9f panel: add native LIU OS menu and scope panel and notification styles to the active palette
+- c48dc28 icons: add optional original scalable files, places and application themes with native fallback
+- 13ab74b notifications: improve source and workspace contrast in bright mode
+- 90de1ca dock: leave removable volumes and trash in Nautilus by default
+- 54f36c9 login: isolate optional dual-cat GDM branding with backup, verification and restore
+- c8e7691 files: support Xfce terminal icon alias and verify schemes, native lock background, migration and ownership
+- a602bff migration: plan normalized V0.2 settings and verify restoration of an existing config
+- c1dd8c8 test: compare isolated compositors and measure GTK focus, Dock launch, files and notification flows
+- 92108ec acceptance: record isolated Shell screenshots, Dock switching, recovery and compositor samples
+
+以下为各历史版本当时的状态。
+
+---
+
 # LIU OS V0.2.1 · 部分通过，等待验收
 基于 feature/liu-os-desktop-v02 的 9a54ddc。仅开发分支，无 Release、无 ISO、无引导变更。日用账户保持 V0.2 Balanced 静态双猫自动切换，未替换已部署代码。
 

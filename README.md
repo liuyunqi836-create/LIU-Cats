@@ -1,3 +1,24 @@
+# LIU OS V0.3 · GNOME 46 开发分支
+
+[状态](PROJECT_STATUS.md) · [验收](TEST_REPORT.md) · [实测](docs/LIU_OS_PERFORMANCE.md) · [设计](docs/LIU_OS_DESIGN_SYSTEM.md) · [轻量要求](docs/LIU_OS_LIGHTWEIGHT_STANDARD.md)
+
+![隔离 X11 桌面](docs/v03/desktop.png)
+
+## 普通用户试用
+建议使用干净测试账户和固定检出目录。仅支持一份 LIU 写入者和一份 Ubuntu Dock。先核对 gnome-extensions list --enabled 和 systemctl --user cat liu-os.service。已有其他版本托管的日用账户请勿直接切换脚本路径。历史版本说明仅用于审计。
+
+    /usr/bin/python3 liu.py backup "$HOME/liu-before-03.json"
+    /usr/bin/python3 liu.py icons
+    /usr/bin/python3 liu.py glass
+    /usr/bin/python3 liu.py --no-timer apply profile=lite mode=auto wallpaper_mode=static
+
+glass 只复制到不存在的扩展目录。已有 V0.2 同名扩展时会拒绝覆盖。重新登录测试账户后运行 gnome-extensions enable glass@liu-os.local，检查 info 输出 ACTIVE。用 /usr/bin/python3 liu.py gui 调整 Dock 和主题，点击应用会设置用户调度。仅测试单次外观时用 --no-timer gui。主题备份用 restore 加备份路径恢复。完全退出托管先执行 liu.py stop 和 liu.py original，再停用本次新增的扩展。原图标和扩展文件保留。外部改动按键跳过，V0.2 已托管账户不会自动接管新增 Dock 键。
+
+## 可选登录标志
+普通安装不包含 GDM。system/gdm/brand.py check 在临时目录验证原生 logo。管理员审查代码后可用 sudo /usr/bin/python3 -I system/gdm/brand.py apply 添加标识，备份在 /var/backups/liu-gdm-*，restore 只撤销该模块。恢复后使用安装前的 GDM 主题，原装 Ubuntu 即返回原装标志。已有自定义 GResource 的机器仍保留原先主题。未实测管理员操作，禁止作为日用部署验收依据。
+
+---
+
 # LIU OS V0.2.1 · 稳定性修复候选
 
 以 9a54ddc 为基线。仅更新开发分支，日用环境仍是已安装 V0.2 Balanced，静态双猫按本地时间切换。动态长测经项目主人取消。没有将本分支自动部署到日用账户。

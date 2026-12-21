@@ -1,3 +1,27 @@
+# V0.3 验收矩阵 · 部分通过
+
+系统 Ubuntu 24.04.5 LTS，Shell 46.0。隔离 HOME、显示器和会话总线，共享 UID。以下图片都是测试会话实拍屏幕内容。GPU 环境为 Wayland headless 双虚拟输出 1280×720 和 1024×768。X11 为 1600×900 Xvfb 软件渲染。未将测试版本装到日用账户。
+
+|项目|Wayland|X11|
+|---|---|---|
+|日夜|[白猫双输出](docs/v03/wayland-day.png) [黑猫双输出](docs/v03/wayland-night.png)|[日间 Lite](docs/v03/day.png) [夜间 Balanced](docs/v03/night.png)|
+|顶栏和 Dock|双屏背景、主屏单 Dock。GTK 回调改为左侧、固定、多屏再复位，检查配置及位置键|[桌面](docs/v03/desktop.png) [品牌菜单](docs/v03/brand.png) [启动](docs/v03/launch.png) [切换到运行中窗口](docs/v03/switched.png)|
+|Files|未独立回归|GIO 复制、移动、列目录、比对内容、删除临时副本。Nautilus [目录](docs/v03/files.png) 与 [搜索 receipt.txt](docs/v03/search.png)|
+|消息|未独立回归|[原生通知](docs/v03/notification.png)，未测历史清除和权限拒绝|
+|性能模式|Lite、Balanced、Visual 静态，十轮启用后 ACTIVE，GTK 应用、非法时间拒绝和重置通过|三档静态，十轮启用后 ACTIVE|
+|显示与原生功能|两个 GTK 窗口切换，缩放 2 的管理器进程存活|鼠标点击、键盘搜索、主题及文件窗口切换|
+|锁屏、登录、注销|仅背景设置、标志解码与模拟 dconf 编译。未实测认证|未测|
+|休眠、重启、物理热插拔|未测|未测|
+
+初次 X11 文件窗口未出现在测试显示器，原因是测试总线先于虚拟屏幕启动，D-Bus 激活应用可能继承原 DISPLAY。已将 Xvfb 置于独立总线外层，两轮复测均打开 Home 并找到文档。首轮 X11 性能探针环境变量导出晚于 Shell，结果弃用。最终表采用修正后样本。未测用户手工拖排、网络挂载、系统更新或完整 Ubuntu 功能回归。切回 auto 仅测试当前时间与模拟边界。
+
+## 运行与证据
+- bash tests/verify.sh 覆盖封存、恢复、单元失败、写盘中断、旧配置保留、图标冲突及收藏保护，见 [日志](docs/v03/verify.log)。
+- bash tests/session.sh 和 bash tests/wayland.sh 使用隔离桌面。见 [操作摘录](docs/v03/operations.log)。首次截图中的工作区指示点对比度低，调整 CSS 后已重拍。
+- bash tests/compare.sh 和 bash tests/lite-pair.sh 见 [数据与局限](docs/LIU_OS_PERFORMANCE.md)。日志只保留必要指标和告警计数。未采集密码，未发布系统菜单内的设备信息。动态壁纸依照使用偏好未启用。
+
+---
+
 # V0.2.1 验收记录 · 部分通过
 
 环境 Ubuntu 24.04 LTS、GNOME Shell 46.0、Intel Iris Xe、普通 UID。独立 HOME、XDG_RUNTIME_DIR、会话 D-Bus 和显示器。只有日用账户且进程被 NoNewPrivs 限制，未创建独立 UID，不能作为账户边界测试。未重启、休眠、切换实际账户或改动用户调度。
