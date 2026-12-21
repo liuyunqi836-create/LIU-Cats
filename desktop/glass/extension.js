@@ -1,5 +1,8 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import Shell from 'gi://Shell';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -11,10 +14,28 @@ export default class Glass extends Extension {
         this.file = Gio.File.new_for_path(GLib.build_filenamev(
             [GLib.get_user_config_dir(), 'liu-os', 'settings.json']));
         this.monitor = this.file.monitor_file(Gio.FileMonitorFlags.NONE, null);
-        this.monitor.connect('changed', () => this.refresh());
+        this.monitor.connect('changed', () => this.queue());
+        this.access = new Gio.Settings({schema_id: 'org.gnome.desktop.a11y.interface'});
+        this.accessId = this.access.connect('changed::high-contrast', () => this.queue());
         this.settings = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-        this.id = this.settings.connect('changed::color-scheme', () => this.refresh());
+        this.ids = ['color-scheme', 'enable-animations'].map(key =>
+            this.settings.connect('changed::' + key, () => this.queue()));
+        this.brand = new PanelMenu.Button(0, 'LIU OS');
+        this.brand.add_child(new St.Label({text: 'LIU OS', style_class: 'liu-brand',
+            y_align: Clutter.ActorAlign.CENTER}));
+        this.brand.menu.addSettingsAction('系统设置', 'org.gnome.Settings.desktop');
+        this.brand.menu.addAction('文件', () =>
+            Shell.AppSystem.get_default().lookup_app('org.gnome.Nautilus.desktop')?.activate());
+        Main.panel.addToStatusArea('liu-os-brand', this.brand, 0, 'left');
         this.refresh();
+    }
+    queue() {
+        if (this.pending) GLib.Source.remove(this.pending);
+        this.pending = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
+            this.pending = 0;
+            this.refresh();
+            return GLib.SOURCE_REMOVE;
+        });
     }
     watch(actor, root = false) {
         if (this.watches.has(actor)) return;
@@ -44,16 +65,18 @@ export default class Glass extends Extension {
             a.remove_effect(effect);
         }
         this.targets.clear();
-        Main.panel.remove_style_class_name('liu-day');
-        Main.panel.remove_style_class_name('liu-night');
+        for (const name of ['liu-day', 'liu-night', 'liu-motion'])
+            Main.uiGroup.remove_style_class_name(name);
     }
     refresh() {
         this.clear();
-        if (!this.file.query_exists(null)) return;
+        if (this.access.get_boolean('high-contrast') || !this.file.query_exists(null)) return;
         try {
             const c = JSON.parse(new TextDecoder().decode(this.file.load_contents(null)[1]));
             const p = c.profiles[c.profile];
-            Main.panel.add_style_class_name(this.settings.get_string('color-scheme') === 'prefer-dark' ? 'liu-night' : 'liu-day');
+            Main.uiGroup.add_style_class_name(this.settings.get_string('color-scheme') === 'prefer-dark' ? 'liu-night' : 'liu-day');
+            if (this.settings.get_boolean('enable-animations'))
+                Main.uiGroup.add_style_class_name('liu-motion');
             if (!p.blur || !p.radius || c.profile === 'lite') return;
             this.radius = Math.min(48, Math.max(1,p.radius));
             this.blur(Main.panel);
@@ -65,7 +88,11 @@ export default class Glass extends Extension {
     }
     disable() {
         this.monitor.cancel();
-        this.settings.disconnect(this.id);
+        if (this.pending) GLib.Source.remove(this.pending);
+        this.pending = 0;
+        this.brand.destroy();
+        this.access.disconnect(this.accessId);
+        this.ids.forEach(id => this.settings.disconnect(id));
         this.clear();
     }
 }
