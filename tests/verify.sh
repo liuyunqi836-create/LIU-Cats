@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 export PYTHONPATH=.
-for f in audit core timer faults; do
+for f in audit core timer faults desktop; do
     echo "== $f =="
     /usr/bin/python3 "tests/$f.py"
     echo PASS

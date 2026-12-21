@@ -12,7 +12,7 @@ DRAWINGS={
  'apps':{
     'org.gnome.Nautilus system-file-manager':'<rect x="6" y="9" width="52" height="46" rx="12" fill="{folder}"/><path d="M16 39V23L23 28Q32 25 41 28L48 23V39Q32 53 16 39" fill="{paper}"/><path d="M24 36h2m12 0h2" stroke="#173451" stroke-width="4" stroke-linecap="round"/>',
     'org.gnome.Settings preferences-system':'<rect x="6" y="6" width="52" height="52" rx="13" fill="{folder}"/><path stroke="{paper}" stroke-width="4" d="M16 23H48M16 41H48"/><circle cx="25" cy="23" r="6" fill="{paper}"/><circle cx="39" cy="41" r="6" fill="{paper}"/>',
-    'utilities-terminal org.gnome.Terminal org.gnome.Console xfce4-terminal':'<rect x="5" y="9" width="54" height="46" rx="10" fill="#213c58"/><path d="M17 23L27 32L17 41M33 41H46" stroke="#b7dafa" stroke-width="4" stroke-linecap="round" fill="none"/>',
+    'utilities-terminal org.gnome.Terminal org.gnome.Console xfce4-terminal org.xfce.terminal':'<rect x="5" y="9" width="54" height="46" rx="10" fill="#213c58"/><path d="M17 23L27 32L17 41M33 41H46" stroke="#b7dafa" stroke-width="4" stroke-linecap="round" fill="none"/>',
     'web-browser':'<circle cx="32" cy="32" r="26" fill="{folder}"/><path d="M19 45L27 27L45 19L37 37Z" fill="{paper}"/><circle cx="32" cy="32" r="4" fill="{folder}"/>',
  },
  'mimetypes':{
