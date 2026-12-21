@@ -7,7 +7,6 @@ DRAWINGS={
  'places':{
     'folder folder-documents folder-download folder-pictures folder-music folder-videos folder-templates folder-publicshare':
         '<path fill="{accent}" d="M5 20Q5 12 13 12H25L32 19H51Q59 19 59 27V45Q59 53 51 53H13Q5 53 5 45Z"/><rect x="5" y="23" width="54" height="31" rx="8" fill="{folder}"/><path d="M24 42V33L28 36Q32 34 36 36L40 33V42Q32 49 24 42" fill="{paper}"/>',
-    'user-home':'<path fill="{folder}" d="M5 30L32 7L59 30H53V54H11V30Z"/><rect x="25" y="34" width="14" height="20" rx="4" fill="{paper}"/>',
  },
  'apps':{
     'org.gnome.Nautilus system-file-manager':'<rect x="6" y="9" width="52" height="46" rx="12" fill="{folder}"/><path d="M16 39V23L23 28Q32 25 41 28L48 23V39Q32 53 16 39" fill="{paper}"/><path d="M24 36h2m12 0h2" stroke="#173451" stroke-width="4" stroke-linecap="round"/>',
@@ -35,6 +34,7 @@ def files(period):
             svg='<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'+art.format(**COLORS[period])+'</svg>'
             for alias in names.split():
                 yield directory+'/'+alias+'.svg',svg
+    yield 'scalable/places/user-home.svg',Path(__file__).with_name(f'home-{period}.svg').read_text()
     yield 'index.theme',index
 
 def install():

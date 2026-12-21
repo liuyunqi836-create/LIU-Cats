@@ -16,6 +16,8 @@ with tempfile.TemporaryDirectory() as td:
     icons.install()
     icons.install()
     for mode in design.COLORS:
+        home_svg = dict(icons.files(mode))["scalable/places/user-home.svg"]
+        assert home_svg == (Path(icons.__file__).parent/f"home-{mode}.svg").read_text()
         for name,data in icons.files(mode):
             if name.endswith('.svg'): ET.fromstring(data)
         for pos in ('LEFT','RIGHT','TOP','BOTTOM'):
