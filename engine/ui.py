@@ -85,6 +85,16 @@ class Window(Adw.ApplicationWindow):
             button=Gtk.Button(icon_name='list-add-symbolic',valign=Gtk.Align.CENTER,tooltip_text='导入'+label+'壁纸')
             button.connect('clicked',self.pick,k)
             row.add_suffix(button)
+        if Gio.SettingsSchemaSource.get_default().lookup(D,True):
+            group=Adw.PreferencesGroup(title='Ubuntu Dock')
+            left.append(group)
+            self.positions=['BOTTOM','LEFT','RIGHT','TOP']
+            d=self.c['dock']
+            self.position=combo('位置',['底部','左侧','右侧','顶部'],self.positions.index(d['position']),group)
+            self.hide=Adw.SwitchRow(title='智能隐藏',active=d['hide'])
+            self.multi=Adw.SwitchRow(title='在所有显示器显示',active=d['multi'])
+            group.add(self.hide)
+            group.add(self.multi)
         buttons=Gtk.Box(spacing=8)
         toolbar.add_bottom_bar(buttons)
         buttons.set_margin_bottom(12)
@@ -145,6 +155,9 @@ class Window(Adw.ApplicationWindow):
             self.store()
             c=copy.deepcopy(DEFAULT if reset else self.c)
             if not reset:
+                if hasattr(self,'position'):
+                    c['dock']=dict(position=self.positions[self.position.get_selected()],
+                                   hide=self.hide.get_active(),multi=self.multi.get_active())
                 c.update({k:e.get_text().strip() for k,e in self.times.items()})
                 c['wallpaper_mode']=['static','random','dynamic'][self.wallmode.get_selected()]
             validate(c)

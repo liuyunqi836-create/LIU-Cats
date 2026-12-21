@@ -1,7 +1,7 @@
-from .design import COLORS
+from .dock import dock
 from .core import *
 
-def palette(period,uri):
+def palette(period,uri,options=None):
     day=period=='day'
     out={I+'/color-scheme':'default' if day else 'prefer-dark',
          I+'/gtk-theme':'Yaru-blue' if day else 'Yaru-blue-dark',
@@ -10,8 +10,5 @@ def palette(period,uri):
          B+'/picture-uri':uri,B+'/picture-uri-dark':uri,B+'/picture-options':'zoom'}
     if Gio.SettingsSchemaSource.get_default().lookup(L,True).has_key('picture-uri'):
         out[L+'/picture-uri']=uri
-    if Gio.SettingsSchemaSource.get_default().lookup(D,True):
-        out.update({D+'/background-color':COLORS[period]['dock'],
-                    D+'/custom-background-color':True,D+'/transparency-mode':'FIXED',
-                    D+'/dock-position':'BOTTOM',D+'/extend-height':False})
+    out.update(dock(period,options or DEFAULT['dock']))
     return out

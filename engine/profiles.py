@@ -10,7 +10,11 @@ def validate(c):
         if isinstance(model,dict):
             if value.keys()!=model.keys(): raise ValueError('配置字段错误')
             for k in model: shape(value[k],model[k])
+    if 'dock' not in c:
+        c=dict(c,dock=DEFAULT['dock'].copy())
     shape(c,DEFAULT)
+    if c['dock']['position'] not in ('LEFT','RIGHT','BOTTOM','TOP'):
+        raise ValueError('Dock 位置无效')
     if c['version']!=1 or c['mode'] not in ('day','night','auto') or c['profile'] not in DEFAULT['profiles'] or c['wallpaper_mode'] not in ('static','random','dynamic'):
         raise ValueError('配置选项错误')
     for p in c['profiles'].values():
@@ -24,7 +28,7 @@ def plan(c):
     period,wall=periods(validate(c))
     screen=read(STATE/'screen.json')
     image=choose(c,wall,screen)
-    out=palette(period,image.as_uri())
+    out=palette(period,image.as_uri(),c['dock'])
     profile=c['profiles'][c['profile']]
     out[I+'/enable-animations']=profile['animations']
     if D+'/background-color' in out: out[D+'/background-opacity']=profile['opacity']/100

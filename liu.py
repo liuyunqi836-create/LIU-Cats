@@ -56,7 +56,7 @@ def main():
             c[k]=v
     if cmd in ('restore','original'):
         last=read(STATE/"last.json")
-        if last and last["after"]["config"]!=c: raise RuntimeError("保留外部修改的 settings.json，停止恢复")
+        if last and validate(last["after"]["config"])!=c: raise RuntimeError("保留外部修改的 settings.json，停止恢复")
         snapshot=read(STATE/'original.json' if cmd=='original' else Path(args[0]))
         c=validate(snapshot['config'] or DEFAULT)
         target=snapshot['values']
@@ -74,6 +74,8 @@ def main():
         if read(CONFIG)!=c: raise RuntimeError('保留外部修改的 settings.json')
         if snapshot['config'] is None:
             CONFIG.unlink(missing_ok=True)
+        elif c!=snapshot['config']:
+            write(CONFIG,snapshot['config'])
         for name in ('original','last'):
             (STATE/(name+'.json')).rename(STATE/f'{name}-{time.time_ns()}.json')
     print(cmd,c['profile'],*periods(c))

@@ -8,7 +8,7 @@ HOME = Path.home()
 BASE = Path(os.getenv('XDG_CONFIG_HOME', HOME/'.config'))/'liu-os'
 STATE = Path(os.getenv('XDG_STATE_HOME', HOME/'.local/state'))/'liu-os'
 CONFIG = BASE/'settings.json'
-DEFAULT = dict(version=1, mode='auto', day='07:00', night='19:00', profile='lite',
+DEFAULT = dict(version=1, dock=dict(position='BOTTOM',hide=True,multi=False), mode='auto', day='07:00', night='19:00', profile='lite',
                wallpapers={'day':'','night':''}, wallpaper_mode='static',
                wallpaper_day='', wallpaper_night='', profiles={
                    k:dict(blur=b, animations=a, radius=r, opacity=o)
@@ -17,9 +17,9 @@ I='org.gnome.desktop.interface'
 B='org.gnome.desktop.background'
 D='org.gnome.shell.extensions.dash-to-dock'
 L='org.gnome.desktop.screensaver'
-ALLOWED={I:'gtk-theme color-scheme icon-theme cursor-theme enable-animations',
+ALLOWED={'org.gnome.shell':'favorite-apps', I:'gtk-theme color-scheme icon-theme cursor-theme enable-animations',
          B:'picture-uri picture-uri-dark picture-options', L:'picture-uri',
-         D:'background-color background-opacity custom-background-color transparency-mode dock-position extend-height'}
+         D:'background-color background-opacity custom-background-color transparency-mode dock-position extend-height dash-max-icon-size show-running show-favorites running-indicator-style dock-fixed autohide intellihide multi-monitor'}
 
 def init():
     if os.geteuid()==0: raise PermissionError('拒绝 root')
