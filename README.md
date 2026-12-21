@@ -1,3 +1,10 @@
+# LIU OS V0.2.1 · 稳定性修复候选
+
+以 9a54ddc 为基线。仅更新开发分支，日用环境仍是已安装 V0.2 Balanced，静态双猫按本地时间切换。动态长测经项目主人取消。没有将本分支自动部署到日用账户。
+
+旧版三个入口固定返回 77，历史字节与 SHA-256 见 legacy/。不使用下文旧版安装、卸载或任何系统启动命令。新事务若中断，在同一用户、同一部署路径先核对 ~/.local/state/liu-os 下 pending.json 与 units.pending.json，再运行 /usr/bin/python3 liu.py recover。不要删除日志来强行重试。恢复仅在实时值与预期写入值一致时撤销；冲突保留，单元内容异常则中止。详见 TEST_REPORT.md 和 KNOWN_ISSUES.md。
+
+---
 # LIU OS V0.2 · 双猫桌面开发版
 
 [状态与改动](PROJECT_STATUS.md) · [测试](TEST_REPORT.md) · [性能样本](docs/LIU_OS_PERFORMANCE.md) · [限制](KNOWN_ISSUES.md)

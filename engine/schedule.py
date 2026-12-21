@@ -66,7 +66,8 @@ def check_units(old,new):
 def transition(old,new):
     check_units(old,new)
     if not new:
-        ctl('disable','--now',*old)
+        existing=[name for name in old if (UNITDIR/name).exists()]
+        if existing: ctl("disable","--now",*existing)
     for name in units(DEFAULT):
         f=UNITDIR/name
         check_units(old,new)
@@ -96,6 +97,7 @@ def transition(old,new):
 
 def recover_units():
     pending=read(INTENT)
+    if UNITDIR.is_symlink() or UNITDIR.parent.is_symlink(): raise PermissionError(UNITDIR)
     if pending:
         transition(pending['new'],pending['old'])
         INTENT.unlink()

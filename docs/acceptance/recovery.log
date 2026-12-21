@@ -1,0 +1,50 @@
+== audit ==
+test_collision (__main__.Audit.test_collision) ... ok
+test_frozen (__main__.Audit.test_frozen) ... ok
+test_hours (__main__.Audit.test_hours) ... ok
+test_syntax (__main__.Audit.test_syntax) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.130s
+
+OK
+PASS
+== core ==
+PASS
+== timer ==
+PASS
+== faults ==
+test_disk_full_after_key (__main__.Faults.test_disk_full_after_key) ... ok
+test_external_after_write (__main__.Faults.test_external_after_write) ... ok
+test_interrupt_then_replay (__main__.Faults.test_interrupt_then_replay) ... ok
+test_legacy (__main__.Faults.test_legacy) ... ok
+test_rollback_failure (__main__.Faults.test_rollback_failure) ... ok
+test_service_rollback_failure (__main__.Faults.test_service_rollback_failure) ... ok
+test_unit_link (__main__.Faults.test_unit_link) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.105s
+
+OK
+保留外部修改 ['org.gnome.desktop.interface/gtk-theme', 'settings.json']
+PASS
+apply lite day day
+apply visual night night
+restore lite day day
+import lite day day
+reset lite night night
+original lite night night
+apply lite night night
+保留外部修改 ['org.gnome.desktop.interface/color-scheme']
+apply balanced night night
+时间须为不同的 HH:MM
+保留外部修改 ['org.gnome.desktop.interface/color-scheme']
+original lite night night
+apply lite day day
+保留外部修改的 settings.json，停止恢复
+保留外部修改的 settings.json，停止恢复
+External settings.json preserved: 7e920a4cdf0789cab275023abc11ac60eba9e652483434dc56e95f8221da9c2e
+CLI-PASS
+94fe420a9ace73eeac8cb27a217560e9ec8f5709aaeab56277cbd7f7600a84f3  legacy/boot.sh.archive
+025ca7ff1718b331bd73380f9bd3a498de0775fd61c13cb8b44e86cb61c58ed6  legacy/install.sh.archive
+8147ec081167dc6f004707332280e9e6df0e1a8be8328ad2c9cf08dbc3e9d837  legacy/desktop.sh.archive

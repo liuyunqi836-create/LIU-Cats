@@ -15,7 +15,7 @@ def setup_glass():
 
 def legacy():
     for name in ('liu-cats.timer','liu-cats.service'):
-        if any((UNITDIR/x/name).exists() for x in ('timers.target.wants','default.target.wants')):
+        if any(os.path.lexists(UNITDIR/x/name) for x in ('timers.target.wants','default.target.wants')):
             raise RuntimeError('旧版定时器仍启用。请先按 README 暂停旧版。')
 
 def main():
@@ -42,6 +42,7 @@ def main():
     if cmd=='glass': return setup_glass()
     if cmd=='list': return print(*library(args[0]),sep='\n')
     if cmd=='add': return print(add(args[0],Path(args[1])))
+    if read(STATE/"pending.json") or read(STATE/"units.pending.json"): raise RuntimeError("先执行 recover")
     if cmd=='stop': return schedule(c,True)
     if cmd=='sync' and not CONFIG.exists(): return
     if cmd=="sync" and not read(STATE/"units.json",{}): return
