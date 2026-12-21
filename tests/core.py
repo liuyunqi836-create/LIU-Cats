@@ -28,3 +28,10 @@ with tempfile.TemporaryDirectory() as t:
     assert name==add('day',ROOT/'day.png')
     assert size(choose(DEFAULT,'day',(1920,1080)))==(1672,941)
     assert choose(dict(DEFAULT,profile='visual',wallpaper_mode='dynamic'),'day').suffix=='.xml'
+    from engine.profiles import plan
+    for mode in DEFAULT['profiles']:
+        c=dict(DEFAULT,profile=mode)
+        target=plan(c)
+        transaction(c,target)
+        assert current(target)==target
+        assert target[I+'/enable-animations']==(mode!='lite')

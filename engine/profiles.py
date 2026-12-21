@@ -1,0 +1,37 @@
+import re
+from .theme import palette
+from .schedule import *
+from .wall import choose
+
+def validate(c):
+    def shape(value,model):
+        if type(value)!=type(model): raise ValueError('配置类型错误')
+        if isinstance(model,dict):
+            if value.keys()!=model.keys(): raise ValueError('配置字段错误')
+            for k in model: shape(value[k],model[k])
+    shape(c,DEFAULT)
+    if c['version']!=1 or c['mode'] not in ('day','night','auto') or c['profile'] not in DEFAULT['profiles'] or c['wallpaper_mode'] not in ('static','random','dynamic'):
+        raise ValueError('配置选项错误')
+    for p in c['profiles'].values():
+        if not 0<=p['radius']<=48 or not 25<=p['opacity']<=100: raise ValueError('模糊或透明度越界')
+    times(c)
+    return c
+
+def plan(c):
+    period,wall=periods(validate(c))
+    screen=read(STATE/'screen.json')
+    image=choose(c,wall,screen)
+    out=palette(period,image.as_uri())
+    profile=c['profiles'][c['profile']]
+    out[I+'/enable-animations']=profile['animations']
+    if D+'/background-color' in out: out[D+'/background-opacity']=profile['opacity']/100
+    return out
+
+def protect(values):
+    last=read(STATE/'last.json')
+    if not last: return values
+    after=last['after']['values']
+    live=current(values)
+    skip={k for k in values if k not in after or live[k]!=after[k]}
+    if skip: print('保留外部修改',sorted(skip))
+    return {k:v for k,v in values.items() if k not in skip}
