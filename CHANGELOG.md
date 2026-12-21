@@ -1,3 +1,18 @@
+# V0.2 开发提交（按时间）
+- ed3a292 safety: guard legacy installer collisions and gate experimental boot entry
+- ae32ff9 engine: add locked user snapshots, exact reset and rollback on application failure
+- ca5242c themes: coordinate blue Day and Night palettes, icons, cursors, background and optional Dock
+- 78776bd schedule: generate a single local user timer for editable boundaries and clock changes
+- 75686bd wallpaper: add classified image library, resolution matching and native slideshow
+- eeb1fa8 profiles: validate independent Lite, Balanced and Visual options and preserve external edits
+- c82dbe3 glass: use native compositor effects and event-driven lifecycle in isolated GNOME 46
+- 557474c cli: wire profile, library, registered backup, restore and schedule actions
+- 868e00d ui: connect GTK4 and libadwaita theme editor to engine and local wallpaper library
+- 39f6f4a test: run isolated GNOME Shell X11 and Wayland sessions and capture real GTK screens
+- 9714ecf test: isolate visual effect costs and exercise timer update rollback
+- 44ea4c0 fix: honor isolated GUI writes, check pending transactions and test Wayland actions
+- 9638dc6 guard: isolate display test helpers and prevent sync after scheduler removal
+- 收尾提交更新报告、迁移说明、限制和文件清单。完整记录以 git log 7ff2a79..HEAD 为准。
 # LIU OS 变更记录
 ## V0.1 开发中，未发布
 - ff5f617 基线审计和风险登记。

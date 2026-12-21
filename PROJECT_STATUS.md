@@ -1,3 +1,49 @@
+# LIU OS V0.2 · 开发版，待验收
+分支 feature/liu-os-desktop-v02，基线 feature/liu-os-foundation 7ff2a79。未动日用账户、EFI、GRUB 或 main。按 README 在测试账户试用，未生成 ISO 或正式 Release。
+
+- 可运行：用户主题事务、双猫亮暗、手动锁定及自动调度生成、分类图库、三档偏好、原生幻灯片生成、事件驱动顶栏和 Dock 效果、GTK 管理器。
+- 部分验证：会话恢复、长期动态播放、兼容应用的外观继承、原配置回退。系统菜单、通知、欢迎页与控制中心未实现独立毛玻璃。
+- [日间截图](docs/screenshots/day.png) · [夜间截图](docs/screenshots/night.png) · [测试](TEST_REPORT.md) · [性能](docs/LIU_OS_PERFORMANCE.md) · [限制](KNOWN_ISSUES.md) · [使用与恢复](README.md)
+
+## V0.3 候选工作（未开始）
+1. 先补 V0.2 门禁，测试账户跨时钟、休眠、多用户和重启，验证迁移、断电恢复和旧扩展冲突。
+2. 固定硬件、真实 GPU 及完整周期重复测量，跟踪动态资源释放。未通过前保持默认静态。
+3. 按支持范围适配桌面菜单、通知、锁屏及无障碍。完善窄屏、热插拔与错误提示，避免 Shell 私有对象修改。
+
+## 相对 V0.1 的文件清单
+- .gitignore
+- CHANGELOG.md
+- KNOWN_ISSUES.md
+- PROJECT_STATUS.md
+- README.md
+- TEST_REPORT.md
+- boot.sh
+- desktop.sh
+- desktop/glass/extension.js
+- desktop/glass/metadata.json
+- desktop/glass/stylesheet.css
+- docs/LIU_OS_PERFORMANCE.md
+- docs/screenshots/day.png
+- docs/screenshots/night.png
+- engine/core.py
+- engine/dynamic.py
+- engine/profiles.py
+- engine/schedule.py
+- engine/theme.py
+- engine/ui.py
+- engine/wall.py
+- install.sh
+- liu.py
+- tests/audit.py
+- tests/cli.sh
+- tests/core.py
+- tests/display.sh
+- tests/gtk.py
+- tests/pairs.py
+- tests/perf.py
+- tests/session.sh
+- tests/timer.py
+- tests/wayland.sh
 # LIU OS V0.1 · 待项目主人验收
 仓库 LIU-Cats，分支 feature/liu-os-foundation，原 main 86a43f3。仅工程基础，不提供安装镜像。范围内已交付审计、设计契约、测试和风险登记。原 16 个文件的运行代码和素材保持原样，README 增加安全提示。
 

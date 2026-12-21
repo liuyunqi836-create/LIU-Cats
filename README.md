@@ -1,3 +1,46 @@
+# LIU OS V0.2 · 双猫桌面开发版
+
+[状态与改动](PROJECT_STATUS.md) · [测试](TEST_REPORT.md) · [性能样本](docs/LIU_OS_PERFORMANCE.md) · [限制](KNOWN_ISSUES.md)
+
+![隔离 GNOME 会话的白猫主题](docs/screenshots/day.png)
+![隔离 GNOME 会话的黑猫主题](docs/screenshots/night.png)
+
+目标 Ubuntu 24.04 / GNOME 46，系统 Python 3、PyGObject、GTK4、libadwaita 1.5、GdkPixbuf、Yaru-blue、Humanity 和 DMZ。Ubuntu Dock 可选。用普通账户从稳定、本人控制的检出目录启动。定时任务引用这里的代码，移动目录、切分支或更新前先执行 stop。无需 sudo，不执行旧版安装脚本。
+
+## 当前已有 V0.1 的账户
+同一用户只允许一套写入者。先检查 systemctl --user cat liu-cats.timer liu-cats.service 以及 gnome-extensions list --enabled。确认属于旧版后才暂停，记录原有开关，以便恢复。不要运行旧版 restore.sh 覆盖后来的偏好。更推荐先在独立测试账户试用。
+
+    systemctl --user disable --now liu-cats.timer liu-cats.service
+
+旧版扩展已启用时执行 gnome-extensions disable liu-glass@liu.local。新扩展可选，使用 /usr/bin/python3 liu.py glass 复制到用户目录，不覆盖已有目录。重新登录后执行 gnome-extensions enable glass@liu-os.local，并检查 info 状态。旧版目录不删除。首次使用先备份，界面仅在点应用或恢复默认时提交主题。
+
+    /usr/bin/python3 liu.py backup ~/liu-before.json
+    /usr/bin/python3 liu.py gui
+
+## 脚本入口
+    /usr/bin/python3 liu.py apply mode=day profile=balanced
+    /usr/bin/python3 liu.py apply mode=night
+    /usr/bin/python3 liu.py apply mode=auto day=07:00 night=19:00
+    /usr/bin/python3 liu.py apply wallpaper_day=06:30 wallpaper_night=18:30
+    /usr/bin/python3 liu.py add day /absolute/file.jpg
+    /usr/bin/python3 liu.py list day
+    /usr/bin/python3 liu.py apply profile=visual wallpaper_mode=dynamic
+    /usr/bin/python3 liu.py export ~/liu-settings.json
+    /usr/bin/python3 liu.py import ~/liu-settings.json
+    /usr/bin/python3 liu.py restore ~/liu-before.json
+    /usr/bin/python3 liu.py reset
+
+手动 day/night 持续锁定。自动按系统本地时区，两个壁纸时间同时留空则跟随主题。随机在重新应用时抽取。Lite 强制静态且不创建模糊，动画默认关。动态仅 Visual 显式开启，使用 GNOME XML 每图 300 秒、过渡 3 秒。分类只有一张时补另一猫，因此动态可跨昼夜显示。预览显示分类静态图，不代表动态当前帧。
+
+默认配置 ~/.config/liu-os/settings.json，状态、导入图片和快照 ~/.local/state/liu-os/。导出不含图片，跨机先导入相同资源。backup 保存配置与显式键值，restore 只信任本机登记的原始备份字节，可能在下一次自动调度时重新计算。reset 恢复产品默认，original 尝试恢复首次接管前的偏好并停止托管调度。外部改动跳过，不强制接管。pending.json 存在时停止写入，须人工检查 before/after 与当前键和单元，不能直接删除。
+
+## 退出与回退
+    /usr/bin/python3 liu.py stop
+    /usr/bin/python3 liu.py original
+
+停用新扩展 gnome-extensions disable glass@liu-os.local。仅对原先已启用的旧版组件恢复对应状态，例如 systemctl --user enable --now liu-cats.service liu-cats.timer 和 gnome-extensions enable liu-glass@liu.local。不会删除图片与扩展目录。--no-timer 用于隔离测试或单次调试，不会暂停已运行的定时器。
+
+---
 # LIU OS · V0.1 工程基础
 
 [开发报告与文档索引](PROJECT_STATUS.md) · [开放风险](KNOWN_ISSUES.md) · [测试记录](TEST_REPORT.md)
