@@ -5,8 +5,9 @@ from gi.repository import Gtk, Adw, Gdk
 from .profiles import *
 from .wall import library,add,choose
 
-def run():
+def run(no_timer=False):
     app=Adw.Application(application_id='local.liuos.Theme')
+    app.no_timer=no_timer
     app.connect('activate',lambda a: Window(a).present())
     app.run([])
 
@@ -154,7 +155,7 @@ class Window(Adw.ApplicationWindow):
             with tempfile.TemporaryDirectory() as td:
                 path=Path(td)/'apply.json'
                 write(path,c)
-                r=subprocess.run([sys.executable,str(ROOT/'liu.py'),'import',str(path)],capture_output=True,text=True)
+                r=subprocess.run([sys.executable,str(ROOT/'liu.py'),*(['--no-timer'] if self.get_application().no_timer else []),'import',str(path)],capture_output=True,text=True)
             if r.returncode: raise ValueError(r.stderr.strip())
             if reset:
                 Window(self.get_application()).present()

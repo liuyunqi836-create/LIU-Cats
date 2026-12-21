@@ -27,7 +27,7 @@ def main():
     if os.geteuid()==0: raise PermissionError('拒绝 root')
     if a.action=='gui':
         from engine.ui import run
-        return run()
+        return run(a.no_timer)
     lock=init()
     c=validate(read(CONFIG,DEFAULT))
     args=a.args
@@ -39,6 +39,7 @@ def main():
     if cmd=='add': return print(add(args[0],Path(args[1])))
     if cmd=='stop': return schedule(c,True)
     if cmd=='sync' and not CONFIG.exists(): return
+    if cmd=="sync" and not (STATE/"units.json").exists(): return
     legacy()
     if cmd=='reset': c=copy.deepcopy(DEFAULT)
     if cmd=='import': c=validate(read(Path(args[0])))

@@ -78,6 +78,7 @@ def transaction(cfg,target,hook=lambda:None):
     old=read(CONFIG)
     snap=dict(config=old,values=before)
     original=STATE/'original.json'
+    if read(STATE/"pending.json") is not None: raise RuntimeError("检测到未完成事务，请检查 pending.json")
     if not original.exists(): write(original,snap,True)
     journal=STATE/'pending.json'
     record=dict(before=snap,after=dict(config=cfg,values=target))

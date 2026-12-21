@@ -52,6 +52,7 @@ def schedule(cfg,stop=False):
     if UNITDIR.is_symlink(): raise PermissionError(UNITDIR)
     manifest=STATE/'units.json'
     old=read(manifest,{})
+    if old and set(old)!=set(units(DEFAULT)): raise RuntimeError("单元清单无效")
     new={} if stop else units(cfg)
     for name in units(DEFAULT):
         f=UNITDIR/name
