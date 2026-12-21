@@ -23,6 +23,7 @@ if [[ ${BASELINE:-0} == 1 ]]; then
  exit 0
 fi
 gnome-extensions info glass@liu-os.local
+if [[ ${PAIRS:-0} == 1 ]]; then PYTHONPATH=. /usr/bin/python3 tests/pairs.py "$pid"; exit 0; fi
 if test -f tests/display.sh; then bash tests/display.sh; fi
 ' >"$t/result" 2>&1 || { tail "$t/result"; tail "$t/log"; exit 1; }
 tail "$t/result"
