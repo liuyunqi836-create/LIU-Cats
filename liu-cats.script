@@ -1,0 +1,15 @@
+w = Window.GetWidth();
+h = Window.GetHeight();
+photo = Image("current.png");
+ratio = w / photo.GetWidth();
+if (ratio * photo.GetHeight() < h) ratio = h / photo.GetHeight();
+photo = photo.Scale(photo.GetWidth() * ratio, photo.GetHeight() * ratio);
+bg = Sprite(photo);
+bg.SetX((w - photo.GetWidth()) / 2);
+bg.SetY((h - photo.GetHeight()) / 2);
+phase = 0;
+fun refresh () {
+    global.phase += 0.045;
+    global.bg.SetOpacity(0.94 + 0.06 * Math.Cos(global.phase));
+}
+Plymouth.SetRefreshFunction(refresh);

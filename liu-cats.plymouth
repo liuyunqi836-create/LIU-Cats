@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=LIU Cats
+Description=Morning and evening cats
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/liu-cats
+ScriptFile=/usr/share/plymouth/themes/liu-cats/liu-cats.script

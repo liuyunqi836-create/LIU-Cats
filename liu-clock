@@ -1,0 +1,10 @@
+#!/bin/sh
+case "$1" in prereqs) exit 0;; esac
+dir=/usr/share/plymouth/themes/liu-cats
+[ -d "$dir" ] || exit 0
+# UTC+8: local 07:00 through 18:59
+case "$(date -u +%H)" in
+  23|0[0-9]|10) mode=day;;
+  *) mode=night;;
+esac
+ln -sf "$mode.png" "$dir/current.png"
