@@ -20,7 +20,7 @@ def legacy():
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('action',choices='gui recover sync apply reset export import backup restore add list glass stop original'.split(),default='gui',nargs='?')
+    ap.add_argument('action',choices='gui recover sync apply reset export import backup restore add list icons glass stop original'.split(),default='gui',nargs='?')
     ap.add_argument('args',nargs='*')
     ap.add_argument('--no-timer',action='store_true')
     a=ap.parse_args()
@@ -39,6 +39,9 @@ def main():
     if cmd=="original" and a.no_timer and read(STATE/"units.json",{}): raise ValueError("恢复前需停止托管定时器")
     if cmd=='export': return write(Path(args[0]),c,True)
     if cmd=='backup': return backup(Path(args[0]),c)
+    if cmd=='icons':
+        from engine.icons import install
+        return install()
     if cmd=='glass': return setup_glass()
     if cmd=='list': return print(*library(args[0]),sep='\n')
     if cmd=='add': return print(add(args[0],Path(args[1])))
