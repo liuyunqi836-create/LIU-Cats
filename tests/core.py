@@ -12,3 +12,8 @@ with tempfile.TemporaryDirectory() as t:
     assert read(CONFIG)==DEFAULT and current([k])[k]=='prefer-dark'
     transaction(DEFAULT,orig)
     assert current([k])==orig
+    from engine.theme import palette
+    for p in ('day','night'):
+        values=palette(p,(ROOT/(p+'.png')).as_uri())
+        transaction(DEFAULT,values)
+        assert current(values)==values
