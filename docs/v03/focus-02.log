@@ -1,0 +1,46 @@
+apply lite night night
+lite 1737 true
+lite 879 true
+lite 1196 true
+lite 2170 true
+lite 2032 true
+lite 927 true
+lite 2156 true
+lite 1850 true
+lite 1717 true
+lite 2002 true
+lite 1658 true
+lite 850 true
+apply balanced night night
+balanced 2622 true
+balanced 1230 true
+balanced 1110 true
+balanced 907 true
+balanced 1136 true
+balanced 1026 true
+balanced 2398 true
+balanced 1247 true
+balanced 896 true
+balanced 950 true
+balanced 828 true
+balanced 1137 true
+apply visual night night
+visual 2487 true
+visual 1087 true
+visual 1289 true
+visual 1059 true
+visual 1059 true
+visual 1259 true
+visual 961 true
+visual 1839 true
+visual 954 true
+visual 1962 true
+visual 1969 true
+visual 1847 true
+startup 945.66 946.86
+libmutter-Message: 22:45:22.880: Created gbm renderer for '/dev/dri/card1'
+JS ERROR count 0
+CRITICAL count 23
+GFileInfo created without count 1
+clutter_actor_add_child count 0
+sweeping phase count 18

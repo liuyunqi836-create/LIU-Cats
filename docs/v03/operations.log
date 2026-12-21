@@ -1,0 +1,26 @@
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+GNOME Shell 46.0
+6.8.0-155-generic
+model name	: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+MemTotal:       16155840 kB
+  State: ACTIVE
+apply lite day day
+apply balanced night night
+apply visual night night
+  State: ACTIVE
+apply lite day day
+Dock to Nautilus focus ms 280
+Dock active Home
+GIO copy move list delete PASS
+Documents
+  State: ACTIVE
+GTK apply / reject / reset OK
+GTK Dock position, multi-monitor and fixed mode OK
+  State: ACTIVE
+SVG and dconf OK
+Dock to Nautilus focus ms 366
+Dock active Home
+GIO copy move list delete PASS
+Documents
+LIU OS · 双猫主题
+Documents

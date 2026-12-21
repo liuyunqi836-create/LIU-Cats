@@ -1,0 +1,33 @@
+name start_s duration_s hostMiB rssMiB pssMiB shellCPU hostCPU render hostProcesses
+baseline 1150.82 10.0 4698.81 345.65 239.44 1.3 7.89 nan 347
+baseline-redraw 1160.83 3.0 4653.92 345.96 239.77 208.75 31.47 nan 348
+lite 1169.26 10.0 4617.63 377.77 270.86 1.8 6.26 nan 347
+lite-redraw 1179.27 3.0 4649.14 377.7 270.78 204.14 33.87 nan 348
+balanced 1187.39 10.0 4353.24 336.72 229.47 1.3 2.14 nan 348
+balanced-redraw 1197.4 3.0 4349.78 336.68 229.43 369.22 48.97 nan 348
+visual 1205.5 10.0 5623.64 336.73 229.24 1.0 8.35 nan 361
+visual-redraw 1215.52 3.0 5549.65 336.75 229.26 313.69 45.86 nan 359
+cycle 1 ACTIVE
+cycle 2 ACTIVE
+cycle 3 ACTIVE
+cycle 4 ACTIVE
+cycle 5 ACTIVE
+cycle 6 ACTIVE
+cycle 7 ACTIVE
+cycle 8 ACTIVE
+cycle 9 ACTIVE
+cycle 10 ACTIVE
+glass@liu-os.local
+  Name: LIU OS Glass
+  Description: Event-driven panel and optional Ubuntu Dock blur
+  Enabled: Yes
+  State: ACTIVE
+baseline-redraw samples 177 p50_ms 16.66 p95_ms 23.65
+lite-redraw samples 173 p50_ms 16.63 p95_ms 23.73
+balanced-redraw samples 179 p50_ms 16.66 p95_ms 17.59
+visual-redraw samples 173 p50_ms 16.68 p95_ms 19.66
+JS ERROR count 0
+CRITICAL count 6
+GFileInfo created without count 1
+clutter_actor_add_child count 1
+sweeping phase count 0

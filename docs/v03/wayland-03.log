@@ -1,0 +1,35 @@
+name start_s duration_s hostMiB rssMiB pssMiB shellCPU hostCPU render hostProcesses
+baseline 713.32 10.0 4972.93 243.02 142.27 1.1 12.53 0.0 355
+baseline-redraw 723.33 3.0 5607.76 243.16 142.37 5.33 23.6 1.72 354
+lite 731.74 10.0 5243.03 264.89 163.23 1.7 7.11 0.0 355
+lite-redraw 741.76 3.0 5205.09 264.84 163.18 6.66 6.91 1.73 354
+balanced 749.87 10.0 5412.27 268.04 166.32 0.9 7.65 0.0 355
+balanced-redraw 759.88 3.0 5355.0 268.06 166.34 6.66 7.81 1.67 354
+visual 767.99 10.0 5232.38 268.09 166.38 0.9 6.61 0.0 354
+visual-redraw 778.0 3.0 5267.91 268.12 166.42 5.66 12.98 1.45 356
+cycle 1 ACTIVE
+cycle 2 ACTIVE
+cycle 3 ACTIVE
+cycle 4 ACTIVE
+cycle 5 ACTIVE
+cycle 6 ACTIVE
+cycle 7 ACTIVE
+cycle 8 ACTIVE
+cycle 9 ACTIVE
+cycle 10 ACTIVE
+glass@liu-os.local
+  Name: LIU OS Glass
+  Description: Event-driven panel and optional Ubuntu Dock blur
+  Enabled: Yes
+  State: ACTIVE
+startup 705.14 706.20
+libmutter-Message: 22:41:22.371: Created gbm renderer for '/dev/dri/card1'
+baseline-redraw samples 173 p50_ms 16.59 p95_ms 19.06
+lite-redraw samples 175 p50_ms 16.68 p95_ms 17.27
+balanced-redraw samples 173 p50_ms 16.76 p95_ms 17.25
+visual-redraw samples 174 p50_ms 16.59 p95_ms 17.28
+JS ERROR count 0
+CRITICAL count 13
+GFileInfo created without count 1
+clutter_actor_add_child count 1
+sweeping phase count 10

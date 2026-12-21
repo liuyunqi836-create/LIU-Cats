@@ -98,3 +98,14 @@ xdotool type receipt
 sleep 3
 capture search
 xdotool key Escape
+# Exercise switching to the running Files window from a second GTK app.
+cd - >/dev/null
+/usr/bin/python3 liu.py --no-timer gui >"$HOME/second-gui.log" 2>&1 &
+gui=$!
+sleep 3
+xdotool getactivewindow getwindowname | grep 'LIU OS'
+xdotool mousemove 650 865 click 1
+sleep 1
+xdotool getactivewindow getwindowname | grep -E "Documents|文档"
+capture switched
+kill "$gui"

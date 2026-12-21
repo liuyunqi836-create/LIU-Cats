@@ -1,0 +1,11 @@
+name start_s duration_s hostMiB rssMiB pssMiB shellCPU hostCPU render hostProcesses
+before 1104.17 6.0 4906.62 235.71 134.63 1.17 6.23 0.0 346
+lite 1116.58 10.0 4604.69 254.42 152.69 1.2 5.75 0.0 345
+no-extension 1129.75 5.0 4588.95 255.2 153.48 2.4 5.68 0.0 343
+startup 1099.99 1101.05
+libmutter-Message: 22:47:57.207: Created gbm renderer for '/dev/dri/card1'
+JS ERROR count 0
+CRITICAL count 16
+GFileInfo created without count 1
+clutter_actor_add_child count 1
+sweeping phase count 10
