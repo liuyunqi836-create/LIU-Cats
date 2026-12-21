@@ -1,3 +1,13 @@
+# LIU OS V0.2.1 · 部分通过，等待验收
+基于 feature/liu-os-desktop-v02 的 9a54ddc。仅开发分支，无 Release、无 ISO、无引导变更。日用账户保持 V0.2 Balanced 静态双猫自动切换，未替换已部署代码。
+
+- 已实施旧入口默认拒绝、历史归档校验、冲突回滚与恢复重试、隔离会话性能探针。
+- [测试矩阵](TEST_REPORT.md) · [故障注入](docs/acceptance/recovery.log) · [性能与局限](docs/LIU_OS_PERFORMANCE.md) · [风险](KNOWN_ISSUES.md)
+- [Wayland 日间](docs/acceptance/wayland-day.png) · [Wayland 夜间](docs/acceptance/wayland-night.png) · [X11 管理器](docs/acceptance/x11-night.png)
+- 顶栏、Dock、GTK 观察到亮暗外观，启停后扩展 ACTIVE，未验证每个区域的模糊像素。系统菜单和通知截图在本地核对，不公开网络信息。锁屏未测。
+- 未完成独立账户、重启和休眠门禁，不能签署最终稳定性通过。动态长测经用户取消。
+
+---
 # LIU OS V0.2 · 开发版，待验收
 分支 feature/liu-os-desktop-v02，基线 feature/liu-os-foundation 7ff2a79。未动日用账户、EFI、GRUB 或 main。按 README 在测试账户试用，未生成 ISO 或正式 Release。
 

@@ -1,3 +1,27 @@
+# V0.2.1 验收记录 · 部分通过
+
+环境 Ubuntu 24.04 LTS、GNOME Shell 46.0、Intel Iris Xe、普通 UID。独立 HOME、XDG_RUNTIME_DIR、会话 D-Bus 和显示器。只有日用账户且进程被 NoNewPrivs 限制，未创建独立 UID，不能作为账户边界测试。未重启、休眠、切换实际账户或改动用户调度。
+
+## 安全门禁
+执行 bash tests/verify.sh。见 [恢复日志](docs/acceptance/recovery.log)。所有旧入口包括 boot undo、旧审核参数及重复调用返回失败。git show 9a54ddc 与三份 archive 的 cmp 相同，原 SHA-256 见 legacy/SHA256SUMS。符号链接和同名用户文件未改。旧脚本本身没有执行。
+- tests/faults.py 使用内存 GSettings、临时目录和替身 systemctl。注入 KeyboardInterrupt 后两次 recover，恢复原值。写键后模拟 ENOSPC，旧配置未动。反向写权限失败保留 journal，重试后还原。模拟 systemd 和补偿命令同时不可用，恢复连接后两次回放无残留单元。
+- 模拟写后用户将 GTK 值改为 later，并把 settings.json 改为 Visual，故障回滚保留二者。tests/cli.sh 在独立 keyfile 后端确认覆盖过的颜色键保留，用户调整时间后 original 和 restore 均拒绝，文件哈希一致。证明限这些路径，不能保证无锁外部进程在比较与写入之间同时修改。
+- tests/timer.py 验证重复安装无新操作、四边界、重启失败补偿和外部单元变更保护。旧版迁移仅模拟启用链接阻断、暂停后首次快照。未执行真实旧账户迁移或强断电。
+
+## 桌面矩阵
+运行 bash tests/session.sh 与 bash tests/gpu.sh。截图及日志位于 docs/acceptance。系统菜单与通知在 X11 另行截图检查，均使用原生样式，锁屏未执行。Shell 退出阶段还记录了 Gjs GC 回调警告，原因待确认。
+|项目|Wayland|X11|
+|---|---|---|
+|会话|真实 Intel DRM，headless 双虚拟输出 1280×720 + 1024×768|Xvfb 软件渲染 1600×900|
+|白猫 / 黑猫|手动调用与截图|手动调用与截图|
+|自动|切回 auto，按当前本地时间计算|同左|
+|三档与壁纸|逐档静态、导入 day.png|逐档静态、导入 day.png|
+|扩展|启停三轮后检查状态|启停一轮后检查状态|
+|重启、休眠、物理热插拔、跨点唤醒|未测|未测|
+
+桌面用 --no-timer 隔离宿主。时间边界另由 tests/core.py 验证，不等于真实定时器跨点触发。视觉确认只针对截图，未验证实际显示器上的模糊半径和锁屏。测试 probe 只拷入临时目录，不随用户扩展部署。
+
+---
 # LIU OS V0.2 开发测试
 基于 7ff2a79，最终代码 9638dc6。Ubuntu 24.04 / Shell 46.0 / GTK 4.14 / libadwaita 1.5。使用系统 Python。旧版记录保留在下方，旧断言已按风险修正。
 

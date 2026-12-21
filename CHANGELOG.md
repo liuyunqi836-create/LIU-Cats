@@ -1,3 +1,10 @@
+# V0.2.1 稳定性候选
+- 22ad1bc 封存三个旧入口并验证历史字节。
+- 051c978 增加恢复重试、单元事务与故障注入。
+- 781671c 增加外部编辑、重复恢复保护及验证记录。
+- 5227ee7 增加静态桌面、GPU、绘制间隔测试和截图。
+- 本次记录更新验收边界。可用 git log --oneline 9a54ddc..HEAD 核对。
+
 # V0.2 开发提交（按时间）
 - ed3a292 safety: guard legacy installer collisions and gate experimental boot entry
 - ae32ff9 engine: add locked user snapshots, exact reset and rollback on application failure
