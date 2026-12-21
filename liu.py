@@ -15,7 +15,7 @@ def setup_glass():
 
 def legacy():
     for name in ('liu-cats.timer','liu-cats.service'):
-        if any(os.path.lexists(UNITDIR/x/name) for x in ('timers.target.wants','default.target.wants')):
+        if any(os.path.lexists(UNITDIR/x/name) for x in ('timers.target.wants','default.target.wants','graphical-session.target.wants')):
             raise RuntimeError('旧版定时器仍启用。请先按 README 暂停旧版。')
 
 def main():
@@ -71,7 +71,9 @@ def main():
         hook=lambda:schedule(c,cmd=='original')
     transaction(c,protect(target),hook)
     if cmd=='original' and read(STATE/'last.json')['after']['config']==c:
-        CONFIG.unlink(missing_ok=True)
+        if read(CONFIG)!=c: raise RuntimeError('保留外部修改的 settings.json')
+        if snapshot['config'] is None:
+            CONFIG.unlink(missing_ok=True)
         for name in ('original','last'):
             (STATE/(name+'.json')).rename(STATE/f'{name}-{time.time_ns()}.json')
     print(cmd,c['profile'],*periods(c))

@@ -58,6 +58,22 @@ class Faults(unittest.TestCase):
         self.assertEqual(c.current([key])[key],'later')
         self.assertEqual(c.read(c.CONFIG)['profile'],'visual')
 
+    def test_interrupt_after_unit_install(self):
+        def interrupted():
+            s.schedule(new)
+            raise KeyboardInterrupt
+        with patch.object(s,'ctl'):
+            with self.assertRaises(KeyboardInterrupt):
+                c.transaction(new,{key:'applied'},interrupted)
+            self.assertTrue(s.INTENT.exists())
+            s.recover_units()
+            c.recover()
+            self.assertFalse((s.UNITDIR/'liu-os.timer').exists())
+            self.assertEqual(c.read(c.CONFIG),c.DEFAULT)
+            c.transaction(new,{key:'applied'},lambda:s.schedule(new))
+            self.assertFalse(s.INTENT.exists())
+            s.schedule(new,True)
+
     def test_unit_link(self):
         s.UNITDIR.mkdir(parents=True,exist_ok=True)
         link=s.UNITDIR/'liu-os.timer'

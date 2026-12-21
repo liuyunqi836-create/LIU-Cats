@@ -99,6 +99,11 @@ def recover_units():
     pending=read(INTENT)
     if UNITDIR.is_symlink() or UNITDIR.parent.is_symlink(): raise PermissionError(UNITDIR)
     if pending:
+        tx=pending.get('tx')
+        if tx and read(STATE/'last.json',{}).get('tx')==tx:
+            check_units(pending['new'],pending['new'])
+            INTENT.unlink()
+            return
         transition(pending['new'],pending['old'])
         INTENT.unlink()
 
@@ -111,10 +116,11 @@ def schedule(cfg,stop=False):
     new={} if stop else units(cfg)
     check_units(old,old)
     if new==old: return
-    write(INTENT,dict(old=old,new=new),True)
+    tx=read(STATE/'pending.json',{}).get('tx')
+    write(INTENT,dict(old=old,new=new,tx=tx),True)
     try:
         transition(old,new)
     except Exception:
         recover_units()
         raise
-    INTENT.unlink()
+    if not tx: INTENT.unlink()

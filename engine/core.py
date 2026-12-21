@@ -36,6 +36,11 @@ def read(p, default=None):
     if p.is_symlink(): raise PermissionError(p)
     return json.loads(p.read_text()) if p.exists() else copy.deepcopy(default)
 
+def durable(directory):
+    fd=os.open(directory,os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
 def write(p,data,exclusive=False):
     if p.is_symlink(): raise PermissionError(p)
     with tempfile.NamedTemporaryFile(dir=p.parent,mode='w',delete=False) as f:
@@ -46,6 +51,7 @@ def write(p,data,exclusive=False):
     try:
         if exclusive: os.link(tmp,p)
         else: tmp.replace(p)
+        durable(p.parent)
     finally: tmp.unlink(missing_ok=True)
 
 def setting(name):
@@ -114,7 +120,7 @@ def transaction(cfg,target,hook=lambda:None):
         raise RuntimeError('存在未完成事务，请运行 liu.py recover')
     if not original.exists():
         write(original,snap,True)
-    record=dict(before=snap,after=dict(config=cfg,values=target))
+    record=dict(tx=time.time_ns(),before=snap,after=dict(config=cfg,values=target))
     write(journal,record,True)
     try:
         for key,value in target.items():
@@ -131,3 +137,8 @@ def transaction(cfg,target,hook=lambda:None):
         recover()
         raise
     journal.replace(STATE/'last.json')
+    durable(STATE)
+    intent=STATE/'units.pending.json'
+    if read(intent,{}).get('tx')==record['tx']:
+        intent.unlink()
+        durable(STATE)
