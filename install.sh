@@ -8,7 +8,7 @@ cp liu-cats.timer liu-cats.service "$units/"
 restore=$dir/restore.sh
 echo 'set -e
 systemctl --user disable --now liu-cats.timer liu-cats.service' > "$restore"
-for key in desktop/background/picture-uri desktop/background/picture-uri-dark desktop/background/picture-options desktop/interface/gtk-theme desktop/interface/color-scheme; do
+for key in desktop/background/picture-uri desktop/background/picture-uri-dark desktop/background/picture-options desktop/interface/gtk-theme desktop/interface/color-scheme shell/extensions/dash-to-dock/background-color; do
  path=/org/gnome/$key
  old=$(dconf read "$path")
  if [[ -n $old ]]; then printf 'dconf write %q %q\n' "$path" "$old"; else echo "dconf reset $path"; fi >> "$restore"
