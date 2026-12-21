@@ -10,7 +10,7 @@ def snap():
         except OSError: continue
         m=re.search(r'drm-engine-render:\s+(\d+)',t)
         if m:gpu[re.search(r'drm-client-id:\s+(\d+)',t)[1]]=int(m[1])
-    assert gpu
+    if os.getenv('LIU_XBENCH')!='1': assert gpu
     cpu=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
     return time.monotonic(),sum(map(int,(pid/'stat').read_text().split()[13:15])),sum(cpu),sum(cpu[3:5]),sum(gpu.values())
 def measure(label,duration):
@@ -21,19 +21,29 @@ def measure(label,duration):
     def kb(k):return int(m.split(k+':')[1].split()[0])
     ram=Path('/proc/meminfo').read_text()
     used=int(ram.split()[1])-int(ram.split('MemAvailable:')[1].split()[0])
-    print(label,*[round(v,2) for v in (a[0],dt,used/1024,kb('Rss')/1024,kb('Pss')/1024,100*c/os.sysconf('SC_CLK_TCK')/dt,100*(1-idle/total),g/1e7/dt)])
+    print(label,*[round(v,2) for v in (a[0],dt,used/1024,kb('Rss')/1024,kb('Pss')/1024,100*c/os.sysconf('SC_CLK_TCK')/dt,100*(1-idle/total),g/1e7/dt if not os.getenv('LIU_XBENCH') else float('nan'))],len(list(Path('/proc').glob('[0-9]*'))))
 def cli(*args):
     subprocess.run([sys.executable,'liu.py','--no-timer',*args],check=True,stdout=subprocess.DEVNULL)
 def shot(): (home/'capture').touch()
-print('name start_s duration_s hostMiB rssMiB pssMiB shellCPU hostCPU render')
+print('name start_s duration_s hostMiB rssMiB pssMiB shellCPU hostCPU render hostProcesses')
 def sample(label):
     shot()
     time.sleep(4)
-    measure(label,15)
+    measure(label,10)
     (home/'redraw').touch()
     measure(label+"-redraw",3)
     (home/'redraw').unlink()
     time.sleep(1)
+if os.getenv('LIU_LITE_PAIR')=='1':
+    measure('before',6)
+    subprocess.run(['gnome-extensions','enable','glass@liu-os.local'],check=True)
+    cli('apply','profile=lite','mode=night','wallpaper_mode=static')
+    time.sleep(6)
+    measure('lite',10)
+    subprocess.run(['gnome-extensions','disable','glass@liu-os.local'],check=True)
+    time.sleep(3)
+    measure('no-extension',5)
+    sys.exit(0)
 sample('baseline')
 def ext(action):
     subprocess.run(['gnome-extensions',action,'glass@liu-os.local'],check=True)
@@ -54,9 +64,11 @@ finally:
     app.terminate()
     app.wait()
 cli('apply','mode=auto')
-for i in range(3):
+for i in range(10):
     ext('disable')
     time.sleep(1)
     ext('enable')
     time.sleep(1)
+    assert 'ACTIVE' in subprocess.check_output(['gnome-extensions','info','glass@liu-os.local'],text=True)
+    print('cycle',i+1,'ACTIVE')
 subprocess.run(['gnome-extensions','info','glass@liu-os.local'],check=True)

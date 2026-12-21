@@ -7,6 +7,27 @@ export default class Probe extends Extension {
     enable() {
         const dir=GLib.get_home_dir();
         if (!dir.startsWith('/tmp/tmp.') || GLib.getenv('LIU_TEST_SESSION')!==dir) return;
+        const requestSwitch=Gio.File.new_for_path(dir+'/switch');
+        this.switchWatch=requestSwitch.monitor_file(0,null);
+        this.switchWatch.connect('changed',()=>{
+            if (!requestSwitch.query_exists(null) || this.next) return;
+            requestSwitch.delete(null);
+            const windows=global.get_window_actors().map(a=>a.meta_window)
+                .filter(w=>['LIU probe A','LIU probe B'].includes(w.get_title()));
+            if(windows.length!==2) return;
+            let count=0;
+            this.next=GLib.timeout_add(0,300,()=>{
+                const w=windows.find(win=>!win.has_focus());
+                const start=GLib.get_monotonic_time();
+                const id=global.stage.connect('after-paint',()=>{
+                    global.stage.disconnect(id);
+                    console.log('LIU-SWITCH '+(GLib.get_monotonic_time()-start)+' '+w.has_focus());
+                });
+                Main.activateWindow(w);
+                if(++count===12){this.next=0;return GLib.SOURCE_REMOVE;}
+                return GLib.SOURCE_CONTINUE;
+            });
+        });
         this.frames=[];
         this.tick=GLib.timeout_add(0,16,()=>{if(this.active) global.stage.queue_redraw();return GLib.SOURCE_CONTINUE;});
         const redraw=Gio.File.new_for_path(dir+"/redraw");
@@ -27,5 +48,5 @@ export default class Probe extends Extension {
             return GLib.SOURCE_CONTINUE;
         });
     }
-    disable(){if(this.tick)GLib.Source.remove(this.tick);this.watch?.cancel();if(this.id)global.stage.disconnect(this.id);if(this.timer)GLib.Source.remove(this.timer);}
+    disable(){this.switchWatch?.cancel();if(this.next)GLib.Source.remove(this.next);if(this.tick)GLib.Source.remove(this.tick);this.watch?.cancel();if(this.id)global.stage.disconnect(this.id);if(this.timer)GLib.Source.remove(this.timer);}
 }

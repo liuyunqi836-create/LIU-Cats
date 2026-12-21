@@ -7,6 +7,7 @@ echo "$t"
 mkdir -p "$t/Desktop" "$t/.local/share/gnome-shell/extensions" "$t/.config/liu-os"
 cp -r desktop/glass "$t/.local/share/gnome-shell/extensions/glass@liu-os.local"
 env -u DISPLAY -u SESSION_MANAGER -u XDG_CONFIG_HOME -u XDG_DATA_HOME -u XDG_STATE_HOME HOME="$t" XDG_RUNTIME_DIR="$t" XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=wayland-liu GDK_BACKEND=wayland LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session -- bash -eu -c '
+test ! -f engine/icons.py || /usr/bin/python3 liu.py icons
 gsettings set org.gnome.shell enabled-extensions "[\"ubuntu-dock@ubuntu.com\",\"glass@liu-os.local\"]"
 gsettings set org.gnome.shell welcome-dialog-last-shown-version 99.0
 gnome-shell --wayland --headless --virtual-monitor 1280x720 --virtual-monitor 1024x768 --wayland-display wayland-liu --sm-disable >"$HOME/log" 2>&1 &

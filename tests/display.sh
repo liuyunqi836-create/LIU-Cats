@@ -49,3 +49,52 @@ xdotool mousemove 1565 15 click 1
 sleep 1
 capture menu
 xdotool key Escape
+/usr/bin/python3 liu.py --no-timer apply mode=day profile=lite
+sleep 2
+capture desktop
+xdotool mousemove 40 15 click 1
+sleep 1
+capture brand
+xdotool key Escape
+# Fixed geometry only inside tests/session.sh Xvfb (1600x900).
+test "$XDG_SESSION_TYPE" = x11
+test "$(xdotool getdisplaygeometry)" = "1600 900"
+start=$(date +%s%3N)
+xdotool mousemove 680 867 click 1
+for i in {1..60}; do
+  title=$(xdotool getactivewindow getwindowname 2>/dev/null || true)
+  if [[ $title == Home* || $title == 主目录* ]]; then
+    echo "Dock to Nautilus focus ms $(( $(date +%s%3N)-start ))"
+    break
+  fi
+  sleep .05
+done
+sleep 1
+capture launch
+echo "Dock active $title"
+if [[ $title == Home* || $title == 主目录* ]]; then
+    xdotool key alt+F4
+    sleep 1
+else
+    echo "未检测到文件窗口" >&2
+    exit 1
+fi
+mkdir -p "$HOME/Documents/LIU" "$HOME/Documents/Archive"
+cd "$HOME/Documents"
+printf 'LIU OS\n' > LIU/receipt.txt
+gio copy LIU/receipt.txt LIU/copy.txt
+gio move LIU/copy.txt Archive/moved.txt
+cmp LIU/receipt.txt Archive/moved.txt
+gio list Archive |grep moved.txt
+gio remove Archive/moved.txt
+test ! -e Archive/moved.txt
+echo 'GIO copy move list delete PASS'
+nautilus --new-window "$HOME/Documents" >"$HOME/files.log" 2>&1 &
+sleep 3
+xdotool getactivewindow getwindowname | grep -E "Documents|文档"
+capture files
+xdotool key Ctrl+f
+xdotool type receipt
+sleep 3
+capture search
+xdotool key Escape
