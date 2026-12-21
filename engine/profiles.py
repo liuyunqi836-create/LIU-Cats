@@ -25,7 +25,8 @@ def validate(c):
     return c
 
 def plan(c):
-    period,wall=periods(validate(c))
+    c=validate(c)
+    period,wall=periods(c)
     screen=read(STATE/'screen.json')
     image=choose(c,wall,screen)
     out=palette(period,image.as_uri(),c['dock'])

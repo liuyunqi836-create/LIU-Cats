@@ -31,3 +31,20 @@ if run original; then exit 1; fi
 if run restore "$HOME/save"; then exit 1; fi
 test "$before" = "$(sha256sum "$cfg")"
 echo "External settings.json preserved: $before" |cut -c1-98
+# Restore a pre-existing V0.2 config without discarding the original file.
+export HOME=$(mktemp -d)
+export XDG_CONFIG_HOME=$HOME/config XDG_STATE_HOME=$HOME/state
+mkdir -m700 -p "$XDG_CONFIG_HOME/liu-os"
+cfg=$XDG_CONFIG_HOME/liu-os/settings.json
+/usr/bin/python3 - "$cfg" <<'PY'
+from engine.core import *
+import sys
+old=dict(DEFAULT,day='08:45')
+del old['dock']
+write(Path(sys.argv[1]),old)
+PY
+before=$(sha256sum "$cfg")
+run apply mode=day
+run original
+test "$before" = "$(sha256sum "$cfg")"
+echo 'Pre-existing V0.2 preferences retained'
