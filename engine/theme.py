@@ -1,3 +1,4 @@
+from .design import COLORS
 from .core import *
 
 def palette(period,uri):
@@ -10,7 +11,7 @@ def palette(period,uri):
     if Gio.SettingsSchemaSource.get_default().lookup(L,True).has_key('picture-uri'):
         out[L+'/picture-uri']=uri
     if Gio.SettingsSchemaSource.get_default().lookup(D,True):
-        out.update({D+'/background-color':'#a3cdec' if day else '#152640',
+        out.update({D+'/background-color':COLORS[period]['dock'],
                     D+'/custom-background-color':True,D+'/transparency-mode':'FIXED',
                     D+'/dock-position':'BOTTOM',D+'/extend-height':False})
     return out
