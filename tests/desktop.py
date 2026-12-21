@@ -1,7 +1,7 @@
 """User-only regression checks. Never touch the caller's settings."""
 import os,tempfile,copy
 from pathlib import Path
-from unittest.mock import patch
+from hashlib import sha256
 from xml.etree import ElementTree as ET
 with tempfile.TemporaryDirectory() as td:
     os.environ.update(HOME=td,XDG_DATA_HOME=td+'/data',XDG_CONFIG_HOME=td+'/cfg',
@@ -15,7 +15,15 @@ with tempfile.TemporaryDirectory() as td:
     assert validate(old)==DEFAULT and 'dock' not in old
     icons.install()
     icons.install()
-    for mode in design.COLORS:
+    # Pin the owner's originals independently of the generator and its input.
+    originals = {
+        'day': '260ea4a251227858f19737f8cde06d4765743a707b68593959d4947477892244',
+        'night': '643667fab8686e78933e44b12b508d8bd259d36c8baeb22fbdcec4dbeaee0d76',
+    }
+    assert originals.keys() == design.COLORS.keys()
+    for mode, digest in originals.items():
+        installed = icons.BASE_ICONS / icons.name(mode) / 'scalable/places/user-home.svg'
+        assert sha256(installed.read_bytes()).hexdigest() == digest, f'{mode} 双猫主目录图标已改变'
         home_svg = dict(icons.files(mode))["scalable/places/user-home.svg"]
         assert home_svg == (Path(icons.__file__).parent/f"home-{mode}.svg").read_text()
         for name,data in icons.files(mode):
