@@ -20,7 +20,7 @@ def legacy():
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('action',choices='gui sync apply reset export import backup restore add list glass stop original'.split(),default='gui',nargs='?')
+    ap.add_argument('action',choices='gui recover sync apply reset export import backup restore add list glass stop original'.split(),default='gui',nargs='?')
     ap.add_argument('args',nargs='*')
     ap.add_argument('--no-timer',action='store_true')
     a=ap.parse_args()
@@ -29,6 +29,10 @@ def main():
         from engine.ui import run
         return run(a.no_timer)
     lock=init()
+    if a.action=='recover':
+        recover_units()
+        return recover()
+    if a.action=='original' and not (STATE/'original.json').exists(): return
     c=validate(read(CONFIG,DEFAULT))
     args=a.args
     cmd=a.action
@@ -50,6 +54,8 @@ def main():
             if k not in c or type(c[k])!=str: raise ValueError(k)
             c[k]=v
     if cmd in ('restore','original'):
+        last=read(STATE/"last.json")
+        if last and last["after"]["config"]!=c: raise RuntimeError("保留外部修改的 settings.json，停止恢复")
         snapshot=read(STATE/'original.json' if cmd=='original' else Path(args[0]))
         c=validate(snapshot['config'] or DEFAULT)
         target=snapshot['values']

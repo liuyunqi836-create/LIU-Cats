@@ -73,29 +73,61 @@ def put(name,value):
     Gio.Settings.sync()
     if current([name])[name]!=value: raise RuntimeError(name)
 
+def recover():
+    """Undo only values still equal to this operation's intended writes."""
+    journal=STATE/'pending.json'
+    record=read(journal)
+    if record is None:
+        return []
+    before,after=record['before'],record['after']
+    conflicts=[]
+    for key,value in reversed(list(before['values'].items())):
+        live=current([key])[key]
+        if live==value:
+            continue
+        if live!=after['values'][key]:
+            conflicts.append(key)
+            continue
+        put(key,value)
+    old=before['config']
+    live=read(CONFIG)
+    if live!=old:
+        if live!=after['config']:
+            conflicts.append('settings.json')
+        elif old is None:
+            CONFIG.unlink()
+        else:
+            write(CONFIG,old)
+    if conflicts:
+        print('保留外部修改',conflicts)
+    journal.rename(STATE/f'failed-{time.time_ns()}.json')
+    return conflicts
+
+
 def transaction(cfg,target,hook=lambda:None):
     before=current(target)
     old=read(CONFIG)
     snap=dict(config=old,values=before)
     original=STATE/'original.json'
-    if read(STATE/"pending.json") is not None: raise RuntimeError("检测到未完成事务，请检查 pending.json")
-    if not original.exists(): write(original,snap,True)
     journal=STATE/'pending.json'
+    if read(journal) is not None:
+        raise RuntimeError('存在未完成事务，请运行 liu.py recover')
+    if not original.exists():
+        write(original,snap,True)
     record=dict(before=snap,after=dict(config=cfg,values=target))
     write(journal,record,True)
-    changed=[]
     try:
         for key,value in target.items():
             if before[key]!=value:
-                changed.append(key)
+                if current([key])[key]!=before[key]:
+                    raise RuntimeError('外部修改 '+key)
                 put(key,value)
-        if cfg!=old: write(CONFIG,cfg)
+        if read(CONFIG)!=old:
+            raise RuntimeError('配置已被外部修改')
+        if cfg!=old:
+            write(CONFIG,cfg)
         hook()
     except Exception:
-        for key in reversed(changed):
-            if current([key])[key]==target[key]: put(key,before[key])
-        if old is None: CONFIG.unlink(missing_ok=True)
-        else: write(CONFIG,old)
-        journal.rename(STATE/f'failed-{time.time_ns()}.json')
+        recover()
         raise
     journal.replace(STATE/'last.json')

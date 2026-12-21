@@ -47,36 +47,72 @@ UNITDIR=BASE.parent/'systemd/user'
 def ctl(*args):
     return subprocess.run(['systemctl','--user',*args],check=True,timeout=20)
 
-def schedule(cfg,stop=False):
-    if not stop and not (ROOT/"liu.py").is_file(): raise RuntimeError("主题引擎路径不可用")
-    UNITDIR.mkdir(parents=True,exist_ok=True)
-    if UNITDIR.is_symlink(): raise PermissionError(UNITDIR)
-    manifest=STATE/'units.json'
-    old=read(manifest,{})
-    if old and set(old)!=set(units(DEFAULT)): raise RuntimeError("单元清单无效")
-    new={} if stop else units(cfg)
+MANIFEST=STATE/'units.json'
+INTENT=STATE/'units.pending.json'
+
+def check_units(old,new):
+    names=set(units(DEFAULT))
+    for data in (old,new):
+        if data and set(data)!=names:
+            raise RuntimeError('单元清单无效')
+    for name in names:
+        f=UNITDIR/name
+        if f.is_symlink() or (f.exists() and not f.is_file()):
+            raise RuntimeError('链接或非常规文件 '+name)
+        live=f.read_text() if f.exists() else None
+        if live not in (old.get(name),new.get(name)):
+            raise RuntimeError('单元冲突 '+name)
+
+def transition(old,new):
+    check_units(old,new)
+    if not new:
+        ctl('disable','--now',*old)
     for name in units(DEFAULT):
         f=UNITDIR/name
-        if f.is_symlink() or (f.read_text() if f.exists() else None)!=old.get(name):
-            raise RuntimeError('单元冲突 '+name)
+        check_units(old,new)
+        if name not in new:
+            f.unlink(missing_ok=True)
+        elif f.exists() and f.read_text()==new[name]:
+            continue
+        else:
+            with tempfile.NamedTemporaryFile(dir=UNITDIR,mode='w',delete=False) as t:
+                t.write(new[name])
+                t.flush()
+                os.fsync(t.fileno())
+            tmp=Path(t.name)
+            try:
+                check_units(old,new)
+                if name not in old and not f.exists():
+                    os.link(tmp,f)
+                else:
+                    tmp.replace(f)
+            finally:
+                tmp.unlink(missing_ok=True)
+    ctl('daemon-reload')
+    if new:
+        ctl('enable',*new)
+        ctl('restart','liu-os.timer')
+    write(MANIFEST,new)
+
+def recover_units():
+    pending=read(INTENT)
+    if pending:
+        transition(pending['new'],pending['old'])
+        INTENT.unlink()
+
+def schedule(cfg,stop=False):
+    if not stop and not (ROOT/'liu.py').is_file(): raise RuntimeError('主题引擎路径不可用')
+    if UNITDIR.parent.is_symlink() or UNITDIR.is_symlink(): raise PermissionError(UNITDIR)
+    UNITDIR.mkdir(parents=True,exist_ok=True)
+    if INTENT.exists(): raise RuntimeError('先执行 recover')
+    old=read(MANIFEST,{})
+    new={} if stop else units(cfg)
+    check_units(old,old)
     if new==old: return
-    def replace(data):
-        for name in units(DEFAULT):
-            f=UNITDIR/name
-            if name in data:
-                with tempfile.NamedTemporaryFile(dir=UNITDIR,mode='w',delete=False) as t:
-                    t.write(data[name])
-                Path(t.name).replace(f)
-            elif f.exists(): f.unlink()
-        ctl('daemon-reload')
-        if data:
-            ctl('enable',*data)
-            ctl('restart','liu-os.timer')
-        write(manifest,data)
+    write(INTENT,dict(old=old,new=new),True)
     try:
-        if stop: ctl('disable','--now',*old)
-        replace(new)
+        transition(old,new)
     except Exception:
-        if not old: subprocess.run(['systemctl','--user','disable','--now',*new])
-        replace(old)
+        recover_units()
         raise
+    INTENT.unlink()
