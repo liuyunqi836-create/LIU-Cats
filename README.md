@@ -1,4 +1,10 @@
-# LIU Cats
+# LIU OS · V0.1 工程基础
+
+[开发报告与文档索引](PROJECT_STATUS.md) · [开放风险](KNOWN_ISSUES.md) · [测试记录](TEST_REPORT.md)
+
+> 当前仅供审计。旧脚本存在同名文件覆盖和启动链恢复风险，不要在日用主机执行下列历史安装或还原命令。
+
+## LIU Cats 原始说明
 Ubuntu 24.04 / GNOME 46 双猫桌面。每天 07:00 切换白猫和浅蓝色，19:00 切换黑猫和深蓝色。
 ![白天](day.png)
 ![夜晚](night.png)
