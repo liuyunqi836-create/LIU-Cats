@@ -1,3 +1,6 @@
+import os
+if os.getenv("LIU_TEST_SESSION") != os.path.expanduser("~") or not os.path.expanduser("~").startswith("/tmp/tmp."):
+    raise SystemExit("run via isolated session harness")
 """Short, isolated Shell sample. PID metrics are not desktop-wide measurements."""
 import os,sys,time,subprocess,json
 from pathlib import Path

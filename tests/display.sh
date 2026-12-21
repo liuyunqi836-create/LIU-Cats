@@ -1,4 +1,5 @@
 set -eu
+[[ ${LIU_TEST_SESSION:-} == "$HOME" && $HOME == /tmp/tmp.* ]] || exit 2
 /usr/bin/python3 liu.py apply mode=day profile=lite --no-timer
 /usr/bin/python3 liu.py gui >"$HOME/gui.log" 2>&1 &
 app=$!

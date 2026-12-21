@@ -16,6 +16,7 @@ fi
 gsettings set org.gnome.shell welcome-dialog-last-shown-version 99.0
 gnome-shell --x11 --sm-disable >"$HOME/log" 2>&1 &
 export pid=$!
+export LIU_TEST_SESSION="$HOME"
 trap "kill $pid 2>/dev/null || true" EXIT
 sleep 5
 if [[ ${BASELINE:-0} == 1 ]]; then

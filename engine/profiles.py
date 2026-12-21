@@ -4,6 +4,7 @@ from .schedule import *
 from .wall import choose
 
 def validate(c):
+    if not isinstance(c,dict): raise ValueError("配置必须是对象")
     def shape(value,model):
         if type(value)!=type(model): raise ValueError('配置类型错误')
         if isinstance(model,dict):
@@ -14,6 +15,8 @@ def validate(c):
         raise ValueError('配置选项错误')
     for p in c['profiles'].values():
         if not 0<=p['radius']<=48 or not 25<=p['opacity']<=100: raise ValueError('模糊或透明度越界')
+    for name in c["wallpapers"].values():
+        if name and not re.fullmatch(r"(day|night|[0-9a-f]{64})\.(png|jpg)",name): raise ValueError("壁纸名称无效")
     times(c)
     return c
 

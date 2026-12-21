@@ -1,3 +1,6 @@
+import os
+if os.getenv("LIU_TEST_SESSION") != os.path.expanduser("~") or not os.path.expanduser("~").startswith("/tmp/tmp."):
+    raise SystemExit("run via isolated session harness")
 from engine.ui import *
 app=Adw.Application(application_id='local.liuos.Probe')
 app.no_timer=True

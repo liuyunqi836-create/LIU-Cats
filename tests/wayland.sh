@@ -20,6 +20,7 @@ app=$!
 sleep 3
 kill -0 "$app"
 kill "$app"
+export LIU_TEST_SESSION="$HOME"
 PYTHONPATH=. /usr/bin/python3 tests/gtk.py
 gnome-extensions info glass@liu-os.local
 ' >"$t/result" 2>&1 || { tail "$t/result"; tail "$t/log"; exit 1; }

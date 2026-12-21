@@ -32,6 +32,7 @@ def main():
     c=validate(read(CONFIG,DEFAULT))
     args=a.args
     cmd=a.action
+    if cmd=="original" and a.no_timer and read(STATE/"units.json",{}): raise ValueError("恢复前需停止托管定时器")
     if cmd=='export': return write(Path(args[0]),c,True)
     if cmd=='backup': return backup(Path(args[0]),c)
     if cmd=='glass': return setup_glass()
@@ -39,7 +40,7 @@ def main():
     if cmd=='add': return print(add(args[0],Path(args[1])))
     if cmd=='stop': return schedule(c,True)
     if cmd=='sync' and not CONFIG.exists(): return
-    if cmd=="sync" and not (STATE/"units.json").exists(): return
+    if cmd=="sync" and not read(STATE/"units.json",{}): return
     legacy()
     if cmd=='reset': c=copy.deepcopy(DEFAULT)
     if cmd=='import': c=validate(read(Path(args[0])))

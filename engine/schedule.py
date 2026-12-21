@@ -48,6 +48,7 @@ def ctl(*args):
     return subprocess.run(['systemctl','--user',*args],check=True,timeout=20)
 
 def schedule(cfg,stop=False):
+    if not stop and not (ROOT/"liu.py").is_file(): raise RuntimeError("主题引擎路径不可用")
     UNITDIR.mkdir(parents=True,exist_ok=True)
     if UNITDIR.is_symlink(): raise PermissionError(UNITDIR)
     manifest=STATE/'units.json'
