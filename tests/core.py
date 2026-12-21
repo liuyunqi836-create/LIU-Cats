@@ -17,3 +17,9 @@ with tempfile.TemporaryDirectory() as t:
         values=palette(p,(ROOT/(p+'.png')).as_uri())
         transaction(DEFAULT,values)
         assert current(values)==values
+    from engine.schedule import periods,units
+    for t,x in zip(('06:59','07:00','18:59','19:00'),('night','day','day','night')):
+        assert periods(DEFAULT,t)==(x,x)
+    assert periods(dict(DEFAULT,day='22:00',night='06:00'),'01:00')==('day','day')
+    assert periods(dict(DEFAULT,mode='day'),'22:00')==('day','day')
+    assert units(DEFAULT)['liu-os.timer'].count('OnCalendar')==2
