@@ -27,7 +27,7 @@ def dock(period, cfg):
         return {}
     values={'background-color':COLORS[period]['dock'],'custom-background-color':True,
             'transparency-mode':'FIXED','extend-height':False,'dash-max-icon-size':ICON,
-            'show-running':True,'show-favorites':True,'running-indicator-style':'DOTS',
+            'show-mounts':False,'show-trash':False,'show-running':True,'show-favorites':True,'running-indicator-style':'DOTS',
             'dock-fixed':not cfg['hide'],'autohide':cfg['hide'],'intellihide':cfg['hide'],
             'multi-monitor':cfg['multi'],'dock-position':cfg['position']}
     out={D+'/'+k:v for k,v in values.items() if schema.has_key(k)}
