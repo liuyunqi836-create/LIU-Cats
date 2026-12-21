@@ -54,31 +54,30 @@ class Audit(unittest.TestCase):
             self.stub('ln', 'echo "$2"')
             self.assertEqual(self.shell('-c',code), 'day.png' if 7 <= (h+8)%24 < 19 else 'night.png')
 
-    def test_duplicate_and_restore(self):
-        self.shell('install.sh')
-        self.shell('install.sh', ok=False)
-        self.assertEqual(len(list(self.home.rglob('*.timer'))), 1)
-        restore = self.home / '.local/share/liu-cats/restore.sh'
-        self.shell(str(restore))
-        calls = (self.home / 'calls').read_text()
-        self.assertEqual(calls.count('dconf reset '), 6)
-        self.assertIn('disable --now', calls)
-        self.assertTrue(restore.exists())
+    def test_frozen(self):
+        import hashlib
+        for line in (ROOT/'legacy/SHA256SUMS').read_text().splitlines():
+            digest, name=line.split()
+            archive=ROOT/'legacy'/(name+'.archive')
+            self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), digest)
+            for arg in ('','undo','reviewed-vm-only',''):
+                self.shell(name,arg,ok=False)
+        self.assertFalse((self.home/'calls').exists())
 
-    def test_known_collision(self):
-        unit = self.home / '.config/systemd/user/liu-cats.timer'
+    def test_collision(self):
+        import hashlib
+        unit=self.home/'.config/systemd/user/liu-cats.timer'
         unit.parent.mkdir(parents=True)
-        unit.write_text('existing fixture')
-        self.shell('install.sh', ok=False)
-        self.assertEqual(unit.read_text(), 'existing fixture')
+        unit.write_bytes(b'existing')
+        link=unit.with_suffix('.service')
+        link.symlink_to(unit)
+        digest=hashlib.sha256(unit.read_bytes()).digest()
+        for _ in range(2):
+            self.shell('install.sh',ok=False)
+            self.shell('desktop.sh',ok=False)
+        self.assertEqual(hashlib.sha256(unit.read_bytes()).digest(),digest)
+        self.assertEqual(link.readlink(),unit)
 
-    def test_partial_failure(self):
-        self.stub('gsettings', 'exit 1')
-        self.shell('install.sh', ok=False)
-        self.stub('gsettings', 'exit 0')
-        self.shell('install.sh', ok=False)
-        self.assertTrue((self.home / '.local/share/liu-cats/restore.sh').exists())
 
-
-if __name__ == '__main__':
+if __name__=='__main__':
     unittest.main(verbosity=2)
