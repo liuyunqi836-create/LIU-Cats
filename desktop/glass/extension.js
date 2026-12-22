@@ -22,7 +22,14 @@ export default class Glass extends Extension {
         this.brand = new PanelMenu.Button(0, 'LIU OS');
         this.brand.add_child(new St.Label({text: 'LIU OS', style_class: 'liu-brand',
             y_align: Clutter.ActorAlign.CENTER}));
-        this.brand.menu.addSettingsAction('系统设置', 'org.gnome.Settings.desktop');
+        const center = 'local.liuos.ControlCenter.desktop';
+        const ubuntu = 'org.gnome.Settings.desktop';
+        if (Shell.AppSystem.get_default().lookup_app(center)) {
+            this.brand.menu.addSettingsAction('系统设置', center);
+            this.brand.menu.addSettingsAction('Ubuntu 设置', ubuntu);
+        } else {
+            this.brand.menu.addSettingsAction('系统设置', ubuntu);
+        }
         this.brand.menu.addAction('文件', () =>
             Shell.AppSystem.get_default().lookup_app('org.gnome.Nautilus.desktop')?.activate());
         Main.panel.addToStatusArea('liu-os-brand', this.brand, 0, 'left');
