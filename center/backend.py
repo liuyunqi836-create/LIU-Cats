@@ -14,6 +14,7 @@ from engine.schedule import MANIFEST, periods
 
 ICON = I + '/icon-theme'
 MOTION = I + '/enable-animations'
+GRID = 'org.gnome.shell.extensions.dash-to-dock/animate-show-apps'
 IDLE = 'org.gnome.desktop.session/idle-delay'
 SAVE = STATE/'control-center'
 
@@ -72,7 +73,7 @@ def restore(path):
 
 
 def setting(key, value):
-    if key not in (ICON, MOTION, IDLE):
+    if key not in (ICON, MOTION, IDLE, GRID):
         raise ValueError(key)
     save_dir()
     with init():
@@ -211,3 +212,16 @@ def set_bluetooth(path, enabled):
         None,0,5000,None)
     if props(Gio.BusType.SYSTEM,'org.bluez',path,'org.bluez.Adapter1')['Powered'] != enabled:
         raise RuntimeError('蓝牙状态尚未改变')
+
+
+def undo_preference(path):
+    save_dir()
+    with init():
+        if path.parent != SAVE or not path.name.startswith('preference-'):
+            raise ValueError('无效的设置记录')
+        record = read(path)
+        key, = record['before']
+        if key not in (ICON, MOTION, IDLE, GRID) or current([key])!=record['after']:
+            raise RuntimeError('保留后续修改，未撤销')
+        put(key,record['before'][key])
+        path.rename(SAVE/('undone-'+path.name))

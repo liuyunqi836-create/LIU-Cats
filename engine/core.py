@@ -17,9 +17,9 @@ I='org.gnome.desktop.interface'
 B='org.gnome.desktop.background'
 D='org.gnome.shell.extensions.dash-to-dock'
 L='org.gnome.desktop.screensaver'
-ALLOWED={'org.gnome.shell':'favorite-apps', I:'gtk-theme color-scheme icon-theme cursor-theme enable-animations',
+ALLOWED={'org.gnome.desktop.session':'idle-delay', 'org.gnome.shell':'favorite-apps', I:'gtk-theme color-scheme icon-theme cursor-theme enable-animations',
          B:'picture-uri picture-uri-dark picture-options', L:'picture-uri',
-         D:'background-color background-opacity custom-background-color transparency-mode dock-position extend-height dash-max-icon-size show-running show-favorites running-indicator-style dock-fixed autohide intellihide multi-monitor show-trash show-mounts'}
+         D:'animate-show-apps background-color background-opacity custom-background-color transparency-mode dock-position extend-height dash-max-icon-size show-running show-favorites running-indicator-style dock-fixed autohide intellihide multi-monitor show-trash show-mounts'}
 
 def init():
     if os.geteuid()==0: raise PermissionError('拒绝 root')
