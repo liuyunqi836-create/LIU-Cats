@@ -1,3 +1,12 @@
+# V0.4.2 · 稳定性与验收
+
+- 9a68bd0 修改 install-control-center.py、tests/isolate041.sh，新增 tests/interrupt042.py。原子升级、权限检查、备份与中断重试。
+- 424daff 修改 center/backend.py，新增 tests/devices042.py。蓝牙缺失属性保护、音频延迟回读和设备失联提示。
+- 2a1a277 修改 tests/account041.sh、tests/sample041.py，新增 tests/boot042.py、compare042.sh、display042.py、display042.sh、endurance042.py、map042.js、measure042.py 及 docs/v042 下的取证日志和截图。
+- 项目状态、测试、已知问题、变更记录、性能文档和 docs/v042 五份专项报告。完整清单可用 git diff --name-status f19f221..HEAD 查看。
+
+---
+
 # V0.4.1 · 控制中心稳定性修复
 
 |提交|修改文件与作用|

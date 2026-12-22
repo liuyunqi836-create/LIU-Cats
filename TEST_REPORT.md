@@ -1,3 +1,23 @@
+# V0.4.2 · 验收矩阵
+
+[日间](docs/v042/day.png) · [夜间](docs/v042/night.png) · [窄窗口](docs/v042/narrow-0.png) 均为真实 GTK 程序的隔离 X11 截图。主机信息及硬件命令见 [D 层](docs/v042/HARDWARE.md)。以下命令在仓库根目录执行。
+
+|层级|命令与证据|结果|
+|---|---|---|
+|A 静态检查|bash tests/verify.sh，[审计](docs/v042/verify.log)|语法、旧脚本封存校验通过|
+|B 自动化|同一脚本，PYTHONPATH=. /usr/bin/python3 tests/devices042.py|事务、磁盘满、外部配置修改、单元失败、重复恢复、延迟回读和拔出注入通过|
+|B 安装|[中断复测命令](docs/v042/RISKS.md)、[安装记录](docs/v042/install.log)|五个强制中断点、f19f221 升级、重复卸载、权限及链接冲突通过|
+|C 隔离桌面|bash tests/display042.sh，[读回](docs/v042/display.log)|Mutter 双屏切主屏、停用副屏、缩放 100%→200% 和恢复通过。每个虚拟输出只有一种分辨率|
+|C 设备|bash tests/control_audio.sh，[日志](docs/v042/devices.log)|两个虚拟输出及两个虚拟输入的默认切换、35% 音量与静音恢复通过|
+|C X11|bash tests/center.sh 和 bash tests/control_grid.sh，[页面](docs/v042/pages.log)、[九宫格](docs/v042/grid.log)|Xvfb 控制中心日夜与三档、窄窗口、开合九宫格通过。隔离 portal 音频连接警告，设备另行测试|
+|C 资源|bash tests/compare042.sh 和 bash tests/isolate041.sh bash tests/account041.sh tests/endurance042.py|[对照采样及两分钟压力测试](docs/v042/PERFORMANCE.md) 完成，长期未测|
+|D 硬件|[只读探测和限时蓝牙扫描](docs/v042/HARDWARE.md)|部分通过。物理单屏和设备状态可见|
+|E 人工|[逐项勾选](docs/v042/CHECKLIST.md)|待项目主人操作，未签收|
+
+安装、耐久测试使用 bwrap 命名空间 UID 1041，未创建宿主账户。GNOME 会话使用临时 HOME、独立总线和显示服务，仍共享宿主 UID。未用虚拟测试代替物理设备或认证验收。
+
+---
+
 # V0.4.1 · 最终验收记录（部分通过）
 
 Ubuntu 24.04.5 LTS，GNOME Shell 46.0，Mutter 46.2。测试安装到临时目录。未对日用桌面执行更新、注销、锁屏、重启、挂起或物理设备改路。
