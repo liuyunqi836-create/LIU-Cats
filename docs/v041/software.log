@@ -1,0 +1,24 @@
+native
+GC 18 Clutter 0
+03
+desktop memMiB 3804 processes 34 hostBusy% 5.18 shell+probe/app (PSS KiB, CPU %) [(142395, 1.0), (6791, 0.0)]
+map_ms 600
+window memMiB 3982 processes 33 hostBusy% 5.96 shell+probe/app (PSS KiB, CPU %) [(135915, 1.66), (239540, 0.0)]
+desktop memMiB 3784 processes 33 hostBusy% 5.04 shell+probe/app (PSS KiB, CPU %) [(137066, 0.0), (6792, 0.0)]
+map_ms 245
+window memMiB 3892 processes 34 hostBusy% 5.88 shell+probe/app (PSS KiB, CPU %) [(136047, 1.66), (181141, 0.33)]
+desktop memMiB 3765 processes 34 hostBusy% 5.09 shell+probe/app (PSS KiB, CPU %) [(137000, 0.0), (6792, 0.33)]
+map_ms 253
+window memMiB 3907 processes 33 hostBusy% 5.69 shell+probe/app (PSS KiB, CPU %) [(136266, 0.33), (178720, 0.66)]
+GC 10 Clutter 0
+041
+desktop memMiB 3836 processes 34 hostBusy% 5.39 shell+probe/app (PSS KiB, CPU %) [(138462, 1.0), (6792, 0.0)]
+map_ms 605
+window memMiB 3982 processes 33 hostBusy% 5.65 shell+probe/app (PSS KiB, CPU %) [(133020, 1.65), (218282, 0.33)]
+desktop memMiB 3773 processes 33 hostBusy% 5.22 shell+probe/app (PSS KiB, CPU %) [(134170, 0.0), (6798, 0.33)]
+map_ms 244
+window memMiB 3929 processes 34 hostBusy% 5.68 shell+probe/app (PSS KiB, CPU %) [(133223, 1.33), (162005, 0.33)]
+desktop memMiB 3826 processes 34 hostBusy% 5.51 shell+probe/app (PSS KiB, CPU %) [(134249, 0.0), (6788, 0.33)]
+map_ms 249
+window memMiB 3912 processes 33 hostBusy% 4.74 shell+probe/app (PSS KiB, CPU %) [(133538, 0.0), (160773, 0.33)]
+GC 10 Clutter 0

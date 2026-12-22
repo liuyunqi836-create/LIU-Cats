@@ -1,0 +1,12 @@
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+保留现有文件，请核对版本和本地修改
+保留现有文件，请核对版本和本地修改
+保留符号链接 /tmp/tmp.liu-test/.local/share/liu-os-v04/extra
+当前定时器或壁纸仍依赖该目录，保留安装。请先迁移主题。
+已预留备份目录 /tmp/tmp.liu-test/.local/share/liu-control-backup-ozbt99l3
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+PASS settings undo, conflict, engine backup and restore
+PASS control API stale form, readback and tamper detection
+SVG and dconf OK
+PASS-isolated

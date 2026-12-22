@@ -1,0 +1,66 @@
+ubuntu
+Added device '/dev/dri/card1' (i915) using no mode setting.
+Created gbm renderer for '/dev/dri/card1'
+Added virtual monitor Meta-0
+Added virtual monitor Meta-1
+      4 destroy ShellWM
+      2 kill-window-effects ShellWM
+      4 notify MetaDisplay
+      4 unmanaged MetaWindowWayland
+      4 window-left-monitor MetaDisplay
+ubuntu-appindicators@ubuntu.com
+ding@rastersoft.com
+ubuntu-dock@ubuntu.com
+tiling-assistant@ubuntu.com
+03-software
+Added device '/dev/dri/card1' (i915) using no mode setting.
+Created gbm renderer for '/dev/dri/card1'
+Added virtual monitor Meta-0
+Added virtual monitor Meta-1
+      4 destroy ShellWM
+      2 kill-window-effects ShellWM
+      4 unmanaged MetaWindowWayland
+glass@liu-os.local
+ubuntu-appindicators@ubuntu.com
+ding@rastersoft.com
+ubuntu-dock@ubuntu.com
+tiling-assistant@ubuntu.com
+041-software
+Added device '/dev/dri/card1' (i915) using no mode setting.
+Created gbm renderer for '/dev/dri/card1'
+Added virtual monitor Meta-0
+Added virtual monitor Meta-1
+      4 destroy ShellWM
+      2 kill-window-effects ShellWM
+      4 unmanaged MetaWindowWayland
+glass@liu-os.local
+ubuntu-appindicators@ubuntu.com
+ding@rastersoft.com
+ubuntu-dock@ubuntu.com
+tiling-assistant@ubuntu.com
+03-intel
+Added device '/dev/dri/card1' (i915) using no mode setting.
+Created gbm renderer for '/dev/dri/card1'
+Added virtual monitor Meta-0
+Added virtual monitor Meta-1
+      4 destroy ShellWM
+      2 kill-window-effects ShellWM
+      4 unmanaged MetaWindowWayland
+glass@liu-os.local
+ubuntu-appindicators@ubuntu.com
+ding@rastersoft.com
+ubuntu-dock@ubuntu.com
+tiling-assistant@ubuntu.com
+041-intel
+Added device '/dev/dri/card1' (i915) using no mode setting.
+Created gbm renderer for '/dev/dri/card1'
+Added virtual monitor Meta-0
+Added virtual monitor Meta-1
+      4 destroy ShellWM
+      2 kill-window-effects ShellWM
+      4 unmanaged MetaWindowWayland
+glass@liu-os.local
+ubuntu-appindicators@ubuntu.com
+ding@rastersoft.com
+ubuntu-dock@ubuntu.com
+tiling-assistant@ubuntu.com

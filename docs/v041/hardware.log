@@ -1,0 +1,9 @@
+network [('Wi-Fi', '已连接'), ('有线网络', '已连接')]
+wifi networks 27
+BlueZ [True, '已配对']
+display ['1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)']
+sinks/default present (4, True)
+sources/default present (2, True)
+UPower 82%  ·  使用电池
+lock {'enabled': True, 'dimensions': (1672, 941), 'twin_cat': True}
+GDM css/decoded {'liu-card.svg': (True, True), 'liu-cats.png': (True, True)}

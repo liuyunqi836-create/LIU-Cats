@@ -1,0 +1,28 @@
+03
+desktop memMiB 3823 processes 34 ShellRender% 0.0 hostBusy% 5.37 shell+probe/app (PSS KiB, CPU %) [(139248, 1.0), (6841, 0.33)]
+map_ms 174
+window memMiB 3807 processes 33 ShellRender% 0.0 hostBusy% 5.28 shell+probe/app (PSS KiB, CPU %) [(131041, 1.66), (110613, 0.33)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+desktop memMiB 3690 processes 33 ShellRender% 0.0 hostBusy% 5.23 shell+probe/app (PSS KiB, CPU %) [(133806, 0.33), (6844, 0.0)]
+map_ms 172
+window memMiB 3771 processes 34 ShellRender% 0.0 hostBusy% 8.88 shell+probe/app (PSS KiB, CPU %) [(131022, 0.66), (88032, 0.33)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+desktop memMiB 3673 processes 34 ShellRender% 0.0 hostBusy% 6.02 shell+probe/app (PSS KiB, CPU %) [(134060, 1.0), (6844, 0.0)]
+map_ms 175
+window memMiB 3756 processes 33 ShellRender% 0.0 hostBusy% 5.82 shell+probe/app (PSS KiB, CPU %) [(131545, 0.0), (81634, 0.33)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+GC 10 Clutter 0
+041
+desktop memMiB 3768 processes 34 ShellRender% 0.0 hostBusy% 5.57 shell+probe/app (PSS KiB, CPU %) [(140484, 0.67), (6840, 0.67)]
+map_ms 173
+window memMiB 3821 processes 33 ShellRender% 0.0 hostBusy% 5.12 shell+probe/app (PSS KiB, CPU %) [(132495, 1.33), (101106, 0.0)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+desktop memMiB 3724 processes 33 ShellRender% 0.0 hostBusy% 5.46 shell+probe/app (PSS KiB, CPU %) [(135266, 0.33), (6847, 0.33)]
+map_ms 171
+window memMiB 3778 processes 34 ShellRender% 0.0 hostBusy% 5.33 shell+probe/app (PSS KiB, CPU %) [(132726, 0.0), (75167, 0.33)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+desktop memMiB 3719 processes 34 ShellRender% 0.0 hostBusy% 5.83 shell+probe/app (PSS KiB, CPU %) [(135156, 0.0), (6846, 0.33)]
+map_ms 175
+window memMiB 3786 processes 33 ShellRender% 0.0 hostBusy% 4.91 shell+probe/app (PSS KiB, CPU %) [(132892, 0.0), (75657, 0.33)]
+Invalid value (0) for DRI_PRIME. Should be > 0
+GC 10 Clutter 0
