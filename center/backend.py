@@ -171,7 +171,7 @@ def bluetooth():
         if 'org.bluez.Device1' in interfaces:
             dev = interfaces['org.bluez.Device1']
             if dev.get('Paired') or dev.get('Connected'):
-                rows.append((dev.get('Alias','蓝牙设备'), '已连接' if dev['Connected'] else '已配对'))
+                rows.append((dev.get('Alias','蓝牙设备'), '已连接' if dev.get('Connected') else '已配对'))
     return rows
 
 
@@ -196,11 +196,19 @@ def sound(kind, name, op, value):
         run('pactl','set-'+kind+'-volume',name,f'{value}%')
     else:
         raise ValueError('音量越界')
-    new, devices = audio(kind)
-    dev = next((d for d in devices if d['name']==name), None)
-    if new!=name or not dev or (op=='mute' and dev['mute']!=value) or (
-            op=='volume' and volume(dev)!=value):
-        raise RuntimeError('声音设置未生效，请检查音频服务')
+    # WirePlumber may publish the new default after pactl returns. Retry
+    # only a stale snapshot, never resend a write after device removal.
+    for delay in (0, .25):
+        if delay:
+            time.sleep(delay)
+        new, devices = audio(kind)
+        dev = next((d for d in devices if d['name']==name), None)
+        if dev is None:
+            raise RuntimeError('设备已断开，已停止操作。请刷新或打开系统声音设置')
+        if new==name and (op=='default' or (op=='mute' and dev['mute']==value)
+                         or (op=='volume' and volume(dev)==value)):
+            return
+    raise RuntimeError('声音设置回读不一致，请刷新并检查系统声音设置')
 
 
 def volume(dev):
