@@ -29,3 +29,22 @@ api.theme('restore',str(backup),'--no-timer')
 assert api.config()['mode']=='day' and api.config()['profile']=='lite'
 assert api.run('gsettings','get',api.I,'icon-theme')=="'LIU-03-Day'"
 print('PASS settings undo, conflict, engine backup and restore')
+from unittest.mock import patch
+from engine.core import CONFIG
+def isolated(*args):
+    return api.run('/usr/bin/python3',str(api.ROOT/'liu.py'),'--no-timer',*args)
+with patch.object(api,'theme',isolated):
+    initial=api.config()
+    point=api.snapshot()
+    api.apply('night','balanced',initial)
+    try: api.apply('day','lite',initial)
+    except RuntimeError: pass
+    else: raise AssertionError('stale config accepted')
+    api.restore(point)
+    assert api.config()==initial
+    point.write_text('{}')
+    try: api.restore(point)
+    except ValueError: pass
+    else: raise AssertionError('changed backup accepted')
+    assert api.config()==initial
+print('PASS control API stale form, readback and tamper detection')

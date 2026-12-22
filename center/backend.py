@@ -20,8 +20,13 @@ SAVE = STATE/'control-center'
 
 
 def run(*cmd, timeout=6):
-    result = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout,
-                            env=dict(os.environ, LC_ALL='C.UTF-8'))
+    try:
+        result = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout,
+                                env=dict(os.environ, LC_ALL='C.UTF-8'))
+    except FileNotFoundError as exc:
+        raise RuntimeError(f'找不到 {cmd[0]}，请检查系统组件') from exc
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f'{Path(cmd[0]).name} 超时，请刷新核对实际状态') from exc
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or result.stdout.strip() or cmd[0]+' 执行失败')
     return result.stdout.strip()
@@ -60,16 +65,30 @@ def snapshot():
     return path
 
 
-def apply(mode, profile):
+def apply(mode, profile, previous=None):
+    if previous is not None and config()!=previous:
+        raise RuntimeError('主题已在其他窗口更改，请刷新后重试')
     snapshot()
-    return theme('apply', 'mode='+mode, 'profile='+profile)
+    result = theme('apply', 'mode='+mode, 'profile='+profile)
+    saved = config()
+    if (saved['mode'],saved['profile']) != (mode,profile):
+        raise RuntimeError('主题配置回读不一致，请刷新')
+    return result
 
 
 def restore(path):
     if path.parent != SAVE or path.is_symlink() or not path.name.startswith('theme-'):
         raise ValueError('无效的备份')
+    import hashlib
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if not (STATE/('backup-'+digest)).is_file():
+        raise ValueError('恢复点未登记或已损坏')
+    expected = validate(read(path)['config'])
     snapshot()
-    return theme('restore', str(path))
+    result = theme('restore', str(path))
+    if config()!=expected:
+        raise RuntimeError('恢复后配置不一致，请检查备份')
+    return result
 
 
 def setting(key, value):
@@ -80,10 +99,16 @@ def setting(key, value):
         before = current([key])
         if before[key] == value:
             return
-        write(SAVE/f'preference-{time.time_ns()}.json', dict(before=before, after={key:value}), True)
-        if current([key]) != before:
-            raise RuntimeError('设置已变化，请刷新')
-        put(key, value)
+        path = SAVE/f'preference-{time.time_ns()}.json'
+        write(path, dict(before=before, after={key:value}), True)
+        try:
+            if current([key]) != before:
+                raise RuntimeError('设置已变化，请刷新')
+            put(key, value)
+        except Exception:
+            if current([key])[key] != value:
+                path.rename(SAVE/('failed-'+path.name))
+            raise
 
 
 def props(bus, dest, path, interface):

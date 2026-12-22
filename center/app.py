@@ -60,7 +60,7 @@ class Application(Adw.Application):
         win.present()
 
     def do_shutdown(self):
-        self.pool.shutdown(wait=False,cancel_futures=True)
+        self.pool.shutdown(wait=True,cancel_futures=True)
         Adw.Application.do_shutdown(self)
 
 
@@ -72,6 +72,8 @@ class Window(Adw.ApplicationWindow):
         self.serial = 0
         self.busy = False
         self.art = {}
+        self.pending = set()
+        self.palette = None
         self.css = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_display(self.get_display(),self.css,600)
         self.toast = Adw.ToastOverlay()
@@ -93,8 +95,10 @@ class Window(Adw.ApplicationWindow):
             item.add_prefix(Gtk.Image(icon_name=icon+'-symbolic'))
             self.nav.append(item)
         self.nav.connect('row-selected',self.selected)
+        self.nav.connect('row-activated',self.dismiss_sidebar)
         self.view = Adw.ToolbarView()
         self.split.set_content(self.view)
+        self.split.connect('notify::collapsed',self.resize_hero)
         bar = Adw.HeaderBar()
         self.title_widget = Adw.WindowTitle()
         bar.set_title_widget(self.title_widget)
@@ -113,17 +117,28 @@ class Window(Adw.ApplicationWindow):
         if self.busy:
             self.note('正在保存，请稍候')
             return True
-        self.serial += 1
+        self.cancel_reads()
+        self.art.clear()
+        Gtk.StyleContext.remove_provider_for_display(self.get_display(),self.css)
         return False
+
+    def cancel_reads(self):
+        self.serial += 1
+        for future in self.pending:
+            future.cancel()
+        self.pending.clear()
 
     def go(self,index):
         self.nav.select_row(self.nav.get_row_at_index(index))
 
+    def dismiss_sidebar(self,*_):
+        if self.split.get_collapsed():
+            self.split.set_show_sidebar(False)
+
     def selected(self,nav,item):
         if item:
             self.index = item.get_index()
-            if self.split.get_collapsed():
-                self.split.set_show_sidebar(False)
+            self.dismiss_sidebar()
             self.load()
 
     def note(self,text):
@@ -132,6 +147,7 @@ class Window(Adw.ApplicationWindow):
     def task(self,work,done,group=None):
         token = self.serial
         def finish(f):
+            self.pending.discard(f)
             if token != self.serial:
                 return
             try:
@@ -141,11 +157,14 @@ class Window(Adw.ApplicationWindow):
                     row(group,'读取失败',str(exc)[:200])
                 else:
                     self.note(exc)
-        self.app.pool.submit(work).add_done_callback(lambda f: GLib.idle_add(finish,f))
+        future = self.app.pool.submit(work)
+        self.pending.add(future)
+        future.add_done_callback(lambda f: GLib.idle_add(finish,f))
 
     def change(self,work):
         if self.busy:
             return
+        self.cancel_reads()
         self.busy = True
         self.split.set_sensitive(False)
         def finish(f):
@@ -181,8 +200,13 @@ class Window(Adw.ApplicationWindow):
         self.box.append(group)
         return group
 
+    def resize_hero(self,*_):
+        if getattr(self,'hero_box',None) is not None:
+            self.hero_layout(self.hero_box)
+
     def load(self):
-        self.serial += 1
+        self.hero_box = self.hero_layout = None
+        self.cancel_reads()
         self.title_widget.set_title(PAGES[self.index][0])
         self.box = Gtk.Box(orientation=1,spacing=SPACE*3,margin_top=18,margin_bottom=32,
                            margin_start=24,margin_end=24)
@@ -194,6 +218,18 @@ class Window(Adw.ApplicationWindow):
             self.cfg = None
             row(self.group(),'主题配置不可用',str(e))
         self.period = api.periods(self.cfg)[0] if self.cfg else 'day'
+        if self.index != 0:
+            self.art.clear()
+        if self.palette != self.period:
+            self.apply_palette()
+        try:
+            (self.home,self.appearance,self.network,self.display,self.audio,self.power,self.system)[self.index]()
+        except Exception as e:
+            row(self.group(),'无法加载',str(e))
+
+    def apply_palette(self):
+        self.art.clear()
+        self.palette = self.period
         c = COLORS[self.period]
         Adw.StyleManager.get_default().set_color_scheme(
             Adw.ColorScheme.FORCE_DARK if self.period=='night' else Adw.ColorScheme.FORCE_LIGHT)
@@ -210,16 +246,12 @@ class Window(Adw.ApplicationWindow):
           .hero .title-1 {color:%(ink)s;}
           .hero label {color:%(accent)s;}
         ''' % dict(c,radius=RADIUS)).encode())
-        try:
-            (self.home,self.appearance,self.network,self.display,self.audio,self.power,self.system)[self.index]()
-        except Exception as e:
-            row(self.group(),'无法加载',str(e))
 
     def hero(self):
         if not self.cfg:
             return
         hero = Gtk.Box(css_classes=['hero'],overflow=Gtk.Overflow.HIDDEN,homogeneous=True)
-        text = Gtk.Box(orientation=1,spacing=8,valign=Gtk.Align.CENTER,margin_start=22)
+        text = Gtk.Box(orientation=1,spacing=8,valign=Gtk.Align.CENTER,margin_start=SPACE*2,margin_end=SPACE,margin_top=SPACE*2,margin_bottom=SPACE*2)
         text.append(Gtk.Label(label='白猫日间' if self.period=='day' else '黑猫夜间',
                               xalign=0,css_classes=['title-1']))
         text.append(Gtk.Label(label='LIU '+self.cfg['profile'].title()+'   ·   '+
@@ -229,9 +261,18 @@ class Window(Adw.ApplicationWindow):
             self.art[self.period] = GdkPixbuf.Pixbuf.new_from_file_at_scale(
                 str(api.ROOT/(self.period+'.png')),640,360,True)
         image = self.art[self.period]
-        hero.append(Gtk.Picture.new_for_pixbuf(image))
-        hero.get_last_child().set_content_fit(Gtk.ContentFit.COVER)
-        hero.set_size_request(-1,148)
+        art = Gtk.Picture.new_for_pixbuf(image)
+        art.set_content_fit(Gtk.ContentFit.COVER)
+        # Reflow an existing hero on resize, without retaining obsolete pages.
+        hero.append(art)
+        def layout(box, *_):
+            narrow = self.split.get_collapsed()
+            box.set_orientation(Gtk.Orientation.VERTICAL if narrow else Gtk.Orientation.HORIZONTAL)
+            box.set_homogeneous(not narrow)
+            art.set_size_request(-1,150 if narrow else 148)
+        layout(hero)
+        self.hero_layout = layout
+        self.hero_box = hero
         self.box.append(hero)
 
     def home(self):
@@ -239,25 +280,20 @@ class Window(Adw.ApplicationWindow):
         g = self.group('常用设置')
         for i in (1,2,4,5):
             title,icon = PAGES[i]
-            r = link(g,title,lambda i=i:self.go(i),icon=icon)
-            if i==2:
-                self.task(api.network,lambda data,r=r:r.set_subtitle('  ·  '.join(
-                    k+' '+v for k,v in data if v!='未检测到设备')),g)
-            elif i==5:
-                self.task(api.battery,r.set_subtitle,g)
+            link(g,title,lambda i=i:self.go(i),icon=icon)
 
     def appearance(self):
         if not self.cfg:
             return
-        self.hero()
         g = self.group()
         modes = ['auto','day','night']
         profiles = ['lite','balanced','visual']
         mode = combo(g,'主题',['自动','白猫','黑猫'],modes.index(self.cfg['mode']))
         perf = combo(g,'性能',['Lite','Balanced','Visual'],profiles.index(self.cfg['profile']))
         def apply():
+            previous = self.cfg
             m,p = modes[mode.get_selected()],profiles[perf.get_selected()]
-            self.change(lambda:api.apply(m,p))
+            self.change(lambda:api.apply(m,p,previous))
         b = button('应用主题',apply)
         b.add_css_class('suggested-action')
         row(g,'主题与性能','应用前自动备份',b)
@@ -336,6 +372,8 @@ class Window(Adw.ApplicationWindow):
         index = names.index(default) if default in names else Gtk.INVALID_LIST_POSITION
         dev = combo(g,'默认设备',[i['description'] for i in items],index)
         def select(w,_):
+            if w.get_selected() >= len(names):
+                return
             name = names[w.get_selected()]
             self.change(lambda:api.sound(kind,name,'default',None))
         dev.connect('notify::selected',select)
@@ -346,7 +384,8 @@ class Window(Adw.ApplicationWindow):
             self.change(lambda:api.sound(kind,default,op,value))
             return True
         level = Gtk.Scale.new_with_range(0,100,1)
-        level.set_size_request(150,-1)
+        level.set_hexpand(True)
+        level.set_size_request(80,-1)
         level.set_value(api.volume(data))
         def update():
             set_value('volume',round(level.get_value()))
@@ -354,7 +393,11 @@ class Window(Adw.ApplicationWindow):
         controls = Gtk.Box(spacing=6)
         controls.append(level)
         controls.append(apply)
-        title = row(g,'音量',str(api.volume(data))+'%',controls)
+        title = row(g,'音量',str(api.volume(data))+'%')
+        controls.set_margin_start(SPACE*2)
+        controls.set_margin_end(SPACE*2)
+        controls.set_margin_bottom(SPACE)
+        g.add(Adw.PreferencesRow(child=controls,activatable=False))
         level.connect('value-changed',lambda w:title.set_subtitle(f'{w.get_value():.0f}%'))
         mute = Gtk.Switch(active=data['mute'])
         row(g,'静音','',mute)
@@ -397,8 +440,13 @@ class Window(Adw.ApplicationWindow):
             return sorted((p for p in api.SAVE.glob(pattern) if not p.is_symlink() and p.is_file()),
                           reverse=True)
         prefs = history('preference-*.json')
+        key = None
         if prefs:
-            key, = api.read(prefs[0])['before']
+            try:
+                key, = api.read(prefs[0])['before']
+            except (KeyError,TypeError,ValueError,OSError):
+                row(tools,'偏好记录不可用','请检查最近的设置备份')
+        if key:
             label = {api.ICON:'图标主题',api.IDLE:'空闲后息屏',api.MOTION:'桌面动画',
                      api.GRID:'九宫格兼容设置'}.get(key,key)
             link(tools,'撤销上次偏好设置',lambda:self.change(lambda:api.undo_preference(prefs[0])),label)
