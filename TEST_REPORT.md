@@ -1,3 +1,7 @@
+# 静态桌面回归
+
+三档配置与 static、random、dynamic 共九种组合在已安装的引擎中均选取静态图片，并计划关闭动画。verify.sh、center.sh 和 control_grid.sh 通过。桌面设置已回读，Dock 跳动和两个平铺动画键关闭，动画时长为零。登录禁用设置及锁文件通过 no-fade.sh check，未注销实测。第三方应用内部动效不受保证。
+
 # V0.4 · 控制中心部分验收
 
 Ubuntu 24.04.5 LTS，GNOME Shell 46.0，内核 6.8.0-155-generic，libadwaita 1.5。个人 Wayland 会话只读探测，另有一次 Dock 单键修复。界面截图来自 920 × 660 Xvfb + Cairo 实际 GTK 窗口。测试会话隔离 HOME，但没有独立 UID。

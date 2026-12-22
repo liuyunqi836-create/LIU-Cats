@@ -19,7 +19,7 @@ if __name__=="__main__":
     if len(sys.argv)>2:
         measure("baseline")
         sys.exit()
-    for p,mode in [('lite','static'),('balanced','static'),('visual','static'),('visual','dynamic'),('lite','static')]:
+    for p,mode in [('lite','static'),('balanced','static'),('visual','static'),('lite','static')]:
         start=time.monotonic()
         subprocess.run([sys.executable,'liu.py','--no-timer','apply','profile='+p,'wallpaper_mode='+mode,'mode=night'],check=True)
         print('apply ms',round(1000*(time.monotonic()-start)))

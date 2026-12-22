@@ -67,6 +67,7 @@ class Application(Adw.Application):
 class Window(Adw.ApplicationWindow):
     def __init__(self,app):
         super().__init__(application=app,title='LIU 控制中心',default_width=920,default_height=660)
+        Gtk.Settings.get_default().set_property('gtk-enable-animations',False)
         self.app = app
         self.serial = 0
         self.busy = False
@@ -279,10 +280,6 @@ class Window(Adw.ApplicationWindow):
                        if (p.parent/'scalable').exists() or (p.parent/'48x48').exists()})
         icons = combo(g,'图标主题',names,names.index(active))
         icons.connect('notify::selected',lambda w,_: self.preference(api.ICON,names[w.get_selected()]))
-        switch = Gtk.Switch(active=settings.get_boolean('enable-animations'),
-                            sensitive=settings.is_writable('enable-animations'))
-        row(g,'桌面动画','由 GNOME 控制，受系统锁定时不可修改',switch)
-        switch.connect('state-set',lambda w,v:self.preference(api.MOTION,v))
 
     def preference(self,key,value):
         self.change(lambda:api.setting(key,value))

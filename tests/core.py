@@ -27,7 +27,11 @@ with tempfile.TemporaryDirectory() as t:
     name=add('day',ROOT/'day.png')
     assert name==add('day',ROOT/'day.png')
     assert size(choose(DEFAULT,'day',(1920,1080)))==(1672,941)
-    assert choose(dict(DEFAULT,profile='visual',wallpaper_mode='dynamic'),'day').suffix=='.xml'
+    for old_mode in ('dynamic','random'):
+        for period in ('day','night'):
+            old = dict(DEFAULT,profile='visual',wallpaper_mode=old_mode)
+            assert choose(old,period)==ROOT/(period+'.png')
+    assert not list(STATE.glob('*.xml'))
     from engine.profiles import plan
     for mode in DEFAULT['profiles']:
         c=dict(DEFAULT,profile=mode)

@@ -1,8 +1,7 @@
-import gi,hashlib,random,shutil
+import gi,hashlib
 gi.require_version('GdkPixbuf','2.0')
 from gi.repository import GdkPixbuf
 from .core import *
-from .dynamic import slideshow
 
 def size(path):
     info,w,h=GdkPixbuf.Pixbuf.get_file_info(str(path))
@@ -33,10 +32,6 @@ def choose(cfg,period,screen=None):
     selected=cfg['wallpapers'][period]
     chosen=next((p for p in items if p.name==selected),None)
     if selected and not chosen: raise ValueError('找不到壁纸 '+selected)
-    mode=cfg['wallpaper_mode']
-    if cfg['profile']=='visual' and mode=='dynamic':
-        return slideshow(items if len(items)>1 else items+[library('night' if period=='day' else 'day')[0]])
-    if mode=='random' and cfg['profile']!='lite': return random.choice(items)
     if chosen or not screen: return chosen or items[0]
     def cost(p):
         w,h=size(p)

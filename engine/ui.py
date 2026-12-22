@@ -14,6 +14,7 @@ def run(no_timer=False):
 class Window(Adw.ApplicationWindow):
     def __init__(self,app):
         super().__init__(application=app,title='LIU OS · 双猫主题',default_width=880,default_height=730)
+        Gtk.Settings.get_default().set_property('gtk-enable-animations',False)
         self.c=validate(read(CONFIG,DEFAULT))
         self.loading=True
         toolbar=Adw.ToolbarView()
@@ -73,7 +74,6 @@ class Window(Adw.ApplicationWindow):
         self.change()
         walls=Adw.PreferencesGroup(title='壁纸库')
         right.append(walls)
-        self.wallmode=combo('播放方式',['静态','随机 · 非 Lite','动态 · 仅 Visual'],['static','random','dynamic'].index(self.c['wallpaper_mode']),walls)
         self.pickers={}
         for k,label in [('day','日间'),('night','夜间')]:
             names=['']+[p.name for p in library(k)]
@@ -156,7 +156,7 @@ class Window(Adw.ApplicationWindow):
                     c['dock']=dict(position=self.positions[self.position.get_selected()],
                                    hide=self.hide.get_active(),multi=self.multi.get_active())
                 c.update({k:e.get_text().strip() for k,e in self.times.items()})
-                c['wallpaper_mode']=['static','random','dynamic'][self.wallmode.get_selected()]
+                c['wallpaper_mode']='static'
             validate(c)
             with init():
                 monitors=self.get_display().get_monitors()

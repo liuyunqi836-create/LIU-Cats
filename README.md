@@ -52,13 +52,13 @@ glass 只复制到不存在的扩展目录。已有 V0.2 同名扩展时会拒�
     /usr/bin/python3 liu.py apply wallpaper_day=06:30 wallpaper_night=18:30
     /usr/bin/python3 liu.py add day /absolute/file.jpg
     /usr/bin/python3 liu.py list day
-    /usr/bin/python3 liu.py apply profile=visual wallpaper_mode=dynamic
+    /usr/bin/python3 liu.py apply profile=visual wallpaper_mode=static
     /usr/bin/python3 liu.py export ~/liu-settings.json
     /usr/bin/python3 liu.py import ~/liu-settings.json
     /usr/bin/python3 liu.py restore ~/liu-before.json
     /usr/bin/python3 liu.py reset
 
-手动 day/night 持续锁定。自动按系统本地时区，两个壁纸时间同时留空则跟随主题。随机在重新应用时抽取。Lite 强制静态且不创建模糊，动画默认关。动态仅 Visual 显式开启，使用 GNOME XML 每图 300 秒、过渡 3 秒。分类只有一张时补另一猫，因此动态可跨昼夜显示。预览显示分类静态图，不代表动态当前帧。
+手动 day/night 持续锁定。自动按系统本地时区，两个壁纸时间同时留空则跟随主题。所有性能档仅使用静态图，并关闭桌面动画。旧配置的 random 和 dynamic 字段仍可读取，按静态壁纸处理。九宫格保留 Ubuntu Dock 的原生调用路径，避免只读常量报错。
 
 默认配置 ~/.config/liu-os/settings.json，状态、导入图片和快照 ~/.local/state/liu-os/。导出不含图片，跨机先导入相同资源。backup 保存配置与显式键值，restore 只信任本机登记的原始备份字节，可能在下一次自动调度时重新计算。reset 恢复产品默认，original 尝试恢复首次接管前的偏好并停止托管调度。外部改动跳过，不强制接管。pending.json 存在时停止写入，须人工检查 before/after 与当前键和单元，不能直接删除。
 

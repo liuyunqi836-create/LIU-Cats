@@ -1,7 +1,7 @@
 """Run under an isolated X server only. Screenshots contain no device names."""
 import os, sys, subprocess, time
 from pathlib import Path
-from center.app import Application, GLib
+from center.app import Application, GLib, Gtk
 from center import backend as api
 
 assert os.environ['HOME'].startswith('/tmp/') and os.environ['GSETTINGS_BACKEND']=='keyfile'
@@ -18,6 +18,7 @@ sys.excepthook = fail
 
 def visit():
     w = app.get_active_window()
+    assert not Gtk.Settings.get_default().get_property('gtk-enable-animations')
     print('mapped', w.get_mapped(), round((time.monotonic()-start)*1000),'ms')
     for mode in ('day','night'):
         for profile in ('lite','balanced','visual'):
