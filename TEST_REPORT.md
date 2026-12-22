@@ -1,3 +1,27 @@
+# V0.4 · 控制中心部分验收
+
+Ubuntu 24.04.5 LTS，GNOME Shell 46.0，内核 6.8.0-155-generic，libadwaita 1.5。个人 Wayland 会话只读探测，另有一次 Dock 单键修复。界面截图来自 920 × 660 Xvfb + Cairo 实际 GTK 窗口。测试会话隔离 HOME，但没有独立 UID。
+
+[白猫概览](docs/v04/day.png) · [黑猫概览](docs/v04/night.png) · [外观](docs/v04/night-appearance.png) · [九宫格点击结果](docs/v04/grid.png)
+
+|项目|结果与边界|
+|---|---|
+|真实桌面|Wayland 首页窗口映射并关闭。NetworkManager 报 Wi-Fi 已连接，扫描结果 35 项，无有线设备。BlueZ 已开启，接口返回两行，未执行连接或断开。没有保存 SSID、地址和密码。|
+|显示|Mutter 实机识别 eDP-1 主屏 1920 × 1080、60 Hz、100%。bash tests/control_wayland.sh 识别 1280 × 720 主屏和 1024 × 768 右屏，并打开显示页。未实际切换分辨率。|
+|声音|实机读取 4 路输出和 2 路非监听输入。bash tests/control_audio.sh 单独运行 PipeWire、WirePlumber 和 pipewire-pulse。首轮选择监听源失败，改用两个 remap 虚拟麦克风。两个 null 输出、两个虚拟输入都切换默认设备、设置 35%、静音和解除并回读成功。未改变实机音量。|
+|电源|UPower 读取 100% 已充满。息屏键仅在隔离 keyfile 中写入、回读和撤销。自动挂起、节能策略未测。|
+|外观和恢复|bash tests/center.sh 经独立引擎进程切换日夜各三档，备份日间 Lite、应用夜间 Visual 再恢复，核对图标。四种偏好撤销及拒绝覆盖后续修改通过。六页遍历和退出通过，未逐项点击全部控件。不是操作系统重启测试。|
+|九宫格|bash tests/control_grid.sh 隔离 GNOME X11，xdotool 实际点击两次，OverviewActive 为 false → true → false。未出现同类错误。日用机修改后未获取点击确认。|
+|回归|bash tests/verify.sh 通过，包括事务、CLI、定时器、封存哈希和双猫保护。未执行更新、整机恢复和系统重启。|
+
+## 性能采样
+
+- 实机 Wayland 从应用对象创建前至 GTK map 信号一次 106 ms，不含解释器导入和首帧合成。
+- Xvfb 在 activate 后延迟 250 ms 检查，启动计时 373 ms 时已映射。遍历页面后读取进程 smaps_rollup，RSS 184572 KiB，PSS 90774 KiB。静置 3 秒的进程 CPU 计时差四舍五入至 0.00%。不代表长期功耗或 GPU 性能。
+- 隔离环境出现 portal 无法挂载 FUSE 与连接 PipeWire 的警告。音频在单独的隔离服务中验证。关闭后测试进程退出，无新增常驻代理。未建立跨版本性能比较。
+
+---
+
 # V0.3 验收矩阵 · 部分通过
 
 系统 Ubuntu 24.04.5 LTS，Shell 46.0。隔离 HOME、显示器和会话总线，共享 UID。以下图片都是测试会话实拍屏幕内容。GPU 环境为 Wayland headless 双虚拟输出 1280×720 和 1024×768。X11 为 1600×900 Xvfb 软件渲染。未将测试版本装到日用账户。

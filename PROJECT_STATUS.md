@@ -1,3 +1,16 @@
+# V0.4 · 控制中心开发版，部分通过
+
+从 V0.3 的 5360c22 分出 feature/liu-os-control-center-v04。V0.3 仍缺完整发布验收。历史高风险安装入口保持封存，已修的事务故障注入测试通过。登录黑屏、物理多屏、重启恢复仍需验证。
+
+普通用户在仓库根目录运行 `./control-center.py`。需要 Ubuntu 24.04 的 /usr/bin/python3、python3-gi、GTK 4 和 libadwaita 1.5。依赖现有桌面接口，未安装常驻服务。没有替换原生设置、GDM 或日用主题引擎。
+
+- 概览和六个分类共用 engine.design 配色。高级壁纸和定时调用已有 LIU 管理器。已托管的 V0.3 定时器继续使用安装目录。未托管时首次应用由原有引擎建立用户定时器，之后不要移动仓库。
+- NetworkManager、BlueZ、Mutter、PipeWire 兼容层和 UPower 按页读取。连接认证、配对、显示更改和挂起策略由 GNOME 设置完成。更新启动 update-manager。系统快照入口依赖 Timeshift。
+- 外观页在发现九宫格兼容问题时提供修复。系统页可恢复 LIU 主题和撤销最近一次偏好设置。主题快照不包含系统文件。涉及已被其他程序修改的键时遵守引擎保护规则。
+- [测试和截图](TEST_REPORT.md) · [限制](KNOWN_ISSUES.md)
+
+---
+
 # LIU OS V0.3 · 开发验证中
 
 从 b6ae59e 创建 feature/liu-os-desktop-v03，主分支、宿主部署、启动链和系统认证未改动。默认 Lite，静态双猫。当前开发成果尚未通过发布验收。
