@@ -1,0 +1,15 @@
+SIGKILL install 1
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+refused 保留非本人所有、可被他人写入或链接的路径 /tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+SIGKILL uninstall 1
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+SIGKILL uninstall 2
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+refused 安装目录冲突
+refused 安装目录冲突
+refused 保留现有启动器 /tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+SIGKILL upgrade 1
+SIGKILL upgrade 2
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+/tmp/tmp.liu-test/.local/share/applications/local.liuos.ControlCenter.desktop
+PASS actual crash recovery, archived baseline, conflicts and permissions

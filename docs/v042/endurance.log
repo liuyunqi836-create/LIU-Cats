@@ -1,0 +1,14 @@
+s 1.0 page 0 PSS_KiB 85452 threads 1 cache 1
+s 11.1 page 0 PSS_KiB 92281 threads 4 cache 1
+s 21.1 page 0 PSS_KiB 94097 threads 4 cache 1
+s 31.1 page 0 PSS_KiB 93491 threads 4 cache 1
+s 41.1 page 0 PSS_KiB 94524 threads 4 cache 1
+s 51.1 page 0 PSS_KiB 95137 threads 4 cache 1
+s 61.1 page 0 PSS_KiB 92668 threads 4 cache 1
+s 71.1 page 0 PSS_KiB 94581 threads 4 cache 1
+s 81.2 page 0 PSS_KiB 94589 threads 4 cache 1
+s 91.2 page 0 PSS_KiB 94609 threads 4 cache 1
+s 101.2 page 0 PSS_KiB 94609 threads 4 cache 1
+s 111.2 page 0 PSS_KiB 95777 threads 4 cache 1
+s 120.2 page 1 PSS_KiB 95728 threads 4 cache 0
+PASS 120 page visits and worker shutdown

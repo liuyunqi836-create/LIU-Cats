@@ -1,0 +1,22 @@
+native
+stage hostMiB hostBusy% sessionProcesses shellRender% (shellPSSKiB,CPU%) (appPSSKiB,CPU%)
+desktop 3626 6.31 36 0.0 (133832, 1.0)
+map_ms 806.2
+open0 3694 6.16 36 0.0 (132410, 0.4) (100234, 0.0)
+map_ms 259.7
+open1 3668 5.45 36 0.0 (132412, 0.0) (74255, 0.0)
+map_ms 274.5
+open2 3604 6.27 35 0.0 (132579, 0.0) (73946, 0.0)
+after 3534 5.94 34 0.0 (135826, 1.0)
+GC 18 Clutter 0
+042
+stage hostMiB hostBusy% sessionProcesses shellRender% (shellPSSKiB,CPU%) (appPSSKiB,CPU%)
+desktop 3597 6.31 34 0.0 (137318, 0.4)
+map_ms 765.4
+open0 3650 6.54 35 0.0 (129632, 0.0) (100706, 0.0)
+map_ms 269.9
+open1 3588 5.5 35 0.0 (129897, 0.0) (74283, 0.0)
+map_ms 262.8
+open2 3622 6.11 34 0.0 (130636, 1.0) (74288, 0.0)
+after 3539 5.85 33 0.0 (132967, 0.0)
+GC 10 Clutter 0

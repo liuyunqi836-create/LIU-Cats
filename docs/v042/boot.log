@@ -1,0 +1,74 @@
+machine NbDE-WXX9 6.8.0-155-generic GNOME Shell 46.0 wayland
+Startup finished in 3.741s (firmware) + 12.923s (loader) + 3.757s (kernel) + 5.901s (userspace) = 26.324s
+graphical.target reached after 5.885s in userspace.
+boot -5 72a8084a
+2026-12-21T23:07:50 +4.437 system 1 backlight-restore
+2026-12-21T23:07:57 +12.133 system 2155 session-open
+2026-12-21T23:07:58 +12.483 user 2442 liu-sync
+2026-12-21T23:07:59 +13.587 user 2307 session-ready
+2026-12-21T23:07:59 +13.701 user 2511 shell-start
+2026-12-21T23:08:03 +18.238 user 3293 liu-sync
+2026-12-21T23:13:25 +340.387 system 2155 session-close
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 2, 'session-ready': 1, 'shell-start': 1, 'session-close': 1}
+boot -4 a69d83ca
+2026-12-22T08:14:10 +4.409 system 1 backlight-restore
+2026-12-22T08:15:45 +99.115 system 2742 session-open
+2026-12-22T08:15:46 +99.418 user 2774 liu-sync
+2026-12-22T08:15:47 +100.695 user 2995 shell-start
+2026-12-22T08:15:47 +100.698 gdm 1800 xwayland-exit
+2026-12-22T08:15:47 +100.743 user 2758 session-ready
+2026-12-22T08:15:51 +104.448 user 3653 liu-sync
+2026-12-22T11:06:04 +10318.394 system 2742 session-close
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 2, 'shell-start': 1, 'xwayland-exit': 1, 'session-ready': 1, 'session-close': 1}
+boot -3 1ef19bc0
+2026-12-22T11:06:34 +4.467 system 1 backlight-restore
+2026-12-22T11:06:42 +13.136 system 2214 session-open
+2026-12-22T11:06:43 +13.491 user 2447 liu-sync
+2026-12-22T11:06:44 +14.712 user 2513 shell-start
+2026-12-22T11:06:44 +14.716 gdm 1638 xwayland-exit
+2026-12-22T11:06:44 +14.755 user 2296 session-ready
+2026-12-22T11:06:47 +18.243 user 3208 liu-sync
+2026-12-22T11:07:05 +35.493 user 4705 liu-sync
+2026-12-22T11:47:39 +2469.685 system 2214 session-close
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 3, 'shell-start': 1, 'xwayland-exit': 1, 'session-ready': 1, 'session-close': 1}
+boot -2 771e10bd
+2026-12-22T16:55:51 +4.458 system 1 backlight-restore
+2026-12-22T17:00:38 +291.819 system 3205 session-open
+2026-12-22T17:00:38 +292.191 user 3424 liu-sync
+2026-12-22T17:00:39 +293.336 user 3278 session-ready
+2026-12-22T17:00:40 +293.452 user 3487 shell-start
+2026-12-22T17:00:40 +293.458 gdm 1684 xwayland-exit
+2026-12-22T17:00:43 +297.243 user 4174 liu-sync
+2026-12-22T17:07:01 +675.358 system 3205 session-close
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 2, 'session-ready': 1, 'shell-start': 1, 'xwayland-exit': 1, 'session-close': 1}
+boot -1 91d0e41f
+2026-12-22T17:07:30 +5.187 system 1 backlight-restore
+2026-12-22T17:07:38 +13.327 system 2181 session-open
+2026-12-22T17:07:39 +13.692 user 2483 liu-sync
+2026-12-22T17:07:40 +14.824 user 2340 session-ready
+2026-12-22T17:07:40 +14.925 user 2552 shell-start
+2026-12-22T17:07:40 +14.928 gdm 1672 xwayland-exit
+2026-12-22T17:07:45 +19.441 user 3378 liu-sync
+2026-12-22T17:08:05 +38.126 user 4995 liu-sync
+2026-12-22T17:08:37 +71.237 user 5188 liu-sync
+2026-12-22T17:36:29 +1743.604 system 2181 session-close
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 4, 'session-ready': 1, 'shell-start': 1, 'xwayland-exit': 1, 'session-close': 1}
+boot 0 534dbb13
+2026-12-22T17:36:59 +5.190 system 1 backlight-restore
+2026-12-22T17:38:28 +93.977 system 2621 session-open
+2026-12-22T17:38:28 +94.341 user 2765 liu-sync
+2026-12-22T17:38:29 +95.469 user 2634 session-ready
+2026-12-22T17:38:29 +95.586 user 2834 shell-start
+counts {'backlight-restore': 1, 'session-open': 1, 'liu-sync': 1, 'session-ready': 1, 'shell-start': 1}
+card1-HDMI-A-1 disconnected
+card1-eDP-1 connected
+intel_backlight {'actual_brightness': '29472', 'max_brightness': '96000', 'bl_power': '0'}
+extensions enabled (not activation order) ['glass@liu-os.local', 'ubuntu-appindicators@ubuntu.com', 'ding@rastersoft.com', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com']
+auto ('day', 'day') lite static
+matching units ['liu-os.service', 'liu-os.timer'] False
+active timer active
+timer count 2
+{'enable-animations': False, 'color-scheme': 'default', 'icon-theme': 'Yaru-blue'}
+{'dock-position': 'BOTTOM', 'autohide': True, 'animation-time': 0.0, 'animate-show-apps': True, 'dance-urgent-applications': False}
+{'enable-tile-animations': False, 'enable-untile-animations': False}
+home matches day/night [('day', True), ('night', False)]

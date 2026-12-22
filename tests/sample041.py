@@ -51,23 +51,24 @@ def measure(label):
     b=total()
     print(label,'memMiB',b[0],'processes',b[1],'ShellRender%',render,'hostBusy%',round(100*(1-(b[3]-a[3])/(b[2]-a[2])),2),
           'shell+probe/app (PSS KiB, CPU %)',[(pss,round(100*(ticks-old)/os.sysconf('SC_CLK_TCK')/elapsed,2)) for (pss,ticks),old in zip(stats,c)])
-measure('desktop')
-start=time.monotonic()
-if os.environ['VERSION']=='03':
-    from engine.ui import Window,Adw
-    from gi.repository import GLib
-    app=Adw.Application(application_id='local.liuos.Theme')
-    app.no_timer=True
-else:
-    from center.app import Application,Window,GLib
-    app=Application()
-def activate(app):
-    win=Window(app)
-    win.connect('map',lambda *_:print('map_ms',round((time.monotonic()-start)*1000)))
-    win.present()
-    def idle():
-        measure('window')
-        win.close()
-    GLib.timeout_add(1500,idle)
-app.connect('activate',activate)
-app.run([])
+if __name__ == '__main__':
+    measure('desktop')
+    start=time.monotonic()
+    if os.environ['VERSION']=='03':
+        from engine.ui import Window,Adw
+        from gi.repository import GLib
+        app=Adw.Application(application_id='local.liuos.Theme')
+        app.no_timer=True
+    else:
+        from center.app import Application,Window,GLib
+        app=Application()
+    def activate(app):
+        win=Window(app)
+        win.connect('map',lambda *_:print('map_ms',round((time.monotonic()-start)*1000)))
+        win.present()
+        def idle():
+            measure('window')
+            win.close()
+        GLib.timeout_add(1500,idle)
+    app.connect('activate',activate)
+    app.run([])

@@ -1,0 +1,5 @@
+Powered,Discovering before [(True, False)]
+discovery started True
+distinct addresses observed 17
+Powered,Discovering after [(True, True)]
+Follow-up bluetoothctl show: Powered yes, Discovering no

@@ -1,0 +1,17 @@
+info Ubuntu 24.04.5 LTS x86_64
+11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+PowerSaveMode (<0>,)
+backlight intel_backlight [61786, 61786, 96000]
+idle-dim true
+idle-delay uint32 300
+LIU units liu-os.service loaded inactive dead    LIU OS session theme
+liu-os.timer   loaded active   waiting LIU OS local schedule
+active LIU python processes 0
+[    6.452043] en secondaries activated
+[    9.610750] wl secondaries activated
+extensions
+glass@liu-os.local ['State: ACTIVE']
+ubuntu-appindicators@ubuntu.com ['State: ACTIVE']
+ding@rastersoft.com ['State: ACTIVE']
+ubuntu-dock@ubuntu.com ['State: ACTIVE']
+tiling-assistant@ubuntu.com ['State: ACTIVE']

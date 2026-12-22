@@ -1,0 +1,8 @@
+initial [('MetaVendor · Meta-0  ·  主屏', '1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1', '1280 × 720 · 60.0 Hz  ·  100%  ·  位置 (1920, 0)')]
+mode counts/scales [(1, [1.0, 2.0]), (1, [1.0])]
+readback [('MetaVendor · Meta-0', '1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1  ·  主屏', '1280 × 720 · 60.0 Hz  ·  100%  ·  位置 (1920, 0)')]
+readback [('MetaVendor · Meta-0  ·  主屏', '1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1', '未启用')]
+readback [('MetaVendor · Meta-0  ·  主屏', '1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1', '1280 × 720 · 60.0 Hz  ·  100%  ·  位置 (1920, 0)')]
+readback [('MetaVendor · Meta-0  ·  主屏', '1920 × 1080 · 60.0 Hz  ·  200%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1', '未启用')]
+readback [('MetaVendor · Meta-0  ·  主屏', '1920 × 1080 · 60.0 Hz  ·  100%  ·  位置 (0, 0)'), ('MetaVendor · Meta-1', '1280 × 720 · 60.0 Hz  ·  100%  ·  位置 (1920, 0)')]
+gnome-shell-calendar-server[12487]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

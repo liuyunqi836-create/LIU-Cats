@@ -1,0 +1,5 @@
+PASS delayed readback, removed device, stale default
+PASS sink liuOne 35% mute/unmute
+PASS sink liuTwo 35% mute/unmute
+PASS source liuOneMic 35% mute/unmute
+PASS source liuTwoMic 35% mute/unmute
