@@ -10,6 +10,5 @@
 .$mode .message .message-title { color: $accent; font-weight: bold; }
 .$mode .message .message-body { color: $ink; }
 .$mode .message:hover { background-color: $dock; }
-.$mode.liu-motion #panel .panel-button { transition-duration: ${duration}ms; }
 .$mode #panel .panel-button#panelActivities .workspace-dot { background-color: $ink; }
 .$mode .message .message-source-title { color: $ink; }

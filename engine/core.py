@@ -11,8 +11,8 @@ CONFIG = BASE/'settings.json'
 DEFAULT = dict(version=1, dock=dict(position='BOTTOM',hide=True,multi=False), mode='auto', day='07:00', night='19:00', profile='lite',
                wallpapers={'day':'','night':''}, wallpaper_mode='static',
                wallpaper_day='', wallpaper_night='', profiles={
-                   k:dict(blur=b, animations=a, radius=r, opacity=o)
-                   for k,b,a,r,o in [('lite',False,False,0,95),('balanced',True,True,12,72),('visual',True,True,30,52)]})
+                   k:dict(blur=b, animations=False, radius=r, opacity=o)
+                   for k,b,r,o in [('lite',False,0,95),('balanced',True,12,72),('visual',True,30,52)]})
 I='org.gnome.desktop.interface'
 B='org.gnome.desktop.background'
 D='org.gnome.shell.extensions.dash-to-dock'

@@ -31,7 +31,7 @@ def plan(c):
     image=choose(c,wall,screen)
     out=palette(period,image.as_uri(),c['dock'])
     profile=c['profiles'][c['profile']]
-    out[I+'/enable-animations']=profile['animations']
+    out[I+'/enable-animations']=False  # Accept legacy flags without re-enabling motion.
     if D+'/background-color' in out: out[D+'/background-opacity']=profile['opacity']/100
     return out
 

@@ -34,4 +34,7 @@ with tempfile.TemporaryDirectory() as t:
         target=plan(c)
         transaction(c,target)
         assert current(target)==target
-        assert target[I+'/enable-animations']==(mode!='lite')
+        assert target[I+'/enable-animations'] is False
+        legacy=copy.deepcopy(c)
+        legacy['profiles'][mode]['animations']=True
+        assert plan(legacy)[I+'/enable-animations'] is False

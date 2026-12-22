@@ -58,9 +58,7 @@ class Window(Adw.ApplicationWindow):
         self.names=list(self.c['profiles'])
         self.profile=combo('性能模式',[s.title() for s in self.names],self.names.index(self.c['profile']),group)
         self.blur=Adw.SwitchRow(title='合成毛玻璃',subtitle='需启用 LIU OS Glass 扩展')
-        self.anim=Adw.SwitchRow(title='系统动画')
         group.add(self.blur)
-        group.add(self.anim)
         def slider(title,start,end):
             row=Adw.ActionRow(title=title)
             scale=Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL,start,end,1)
@@ -116,13 +114,12 @@ class Window(Adw.ApplicationWindow):
         self.blur.set_sensitive(key!='lite')
         self.radius.set_sensitive(key!='lite')
         self.blur.set_active(p['blur'])
-        self.anim.set_active(p['animations'])
         self.radius.set_value(p['radius'])
         self.opacity.set_value(p['opacity'])
 
     def store(self):
         self.c['profiles'][self.c['profile']].update(blur=self.blur.get_active(),
-            animations=self.anim.get_active(),radius=int(self.radius.get_value()),opacity=int(self.opacity.get_value()))
+            animations=False,radius=int(self.radius.get_value()),opacity=int(self.opacity.get_value()))
 
     def preview(self,widget=None,param=None,k=None):
         if self.loading:return

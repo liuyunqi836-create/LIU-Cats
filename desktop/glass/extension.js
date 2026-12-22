@@ -18,8 +18,7 @@ export default class Glass extends Extension {
         this.access = new Gio.Settings({schema_id: 'org.gnome.desktop.a11y.interface'});
         this.accessId = this.access.connect('changed::high-contrast', () => this.queue());
         this.settings = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-        this.ids = ['color-scheme', 'enable-animations'].map(key =>
-            this.settings.connect('changed::' + key, () => this.queue()));
+        this.schemeId = this.settings.connect('changed::color-scheme', () => this.queue());
         this.brand = new PanelMenu.Button(0, 'LIU OS');
         this.brand.add_child(new St.Label({text: 'LIU OS', style_class: 'liu-brand',
             y_align: Clutter.ActorAlign.CENTER}));
@@ -65,7 +64,7 @@ export default class Glass extends Extension {
             a.remove_effect(effect);
         }
         this.targets.clear();
-        for (const name of ['liu-day', 'liu-night', 'liu-motion'])
+        for (const name of ['liu-day', 'liu-night'])
             Main.uiGroup.remove_style_class_name(name);
     }
     refresh() {
@@ -75,8 +74,6 @@ export default class Glass extends Extension {
             const c = JSON.parse(new TextDecoder().decode(this.file.load_contents(null)[1]));
             const p = c.profiles[c.profile];
             Main.uiGroup.add_style_class_name(this.settings.get_string('color-scheme') === 'prefer-dark' ? 'liu-night' : 'liu-day');
-            if (this.settings.get_boolean('enable-animations'))
-                Main.uiGroup.add_style_class_name('liu-motion');
             if (!p.blur || !p.radius || c.profile === 'lite') return;
             this.radius = Math.min(48, Math.max(1,p.radius));
             this.blur(Main.panel);
@@ -92,7 +89,7 @@ export default class Glass extends Extension {
         this.pending = 0;
         this.brand.destroy();
         this.access.disconnect(this.accessId);
-        this.ids.forEach(id => this.settings.disconnect(id));
+        this.settings.disconnect(this.schemeId);
         this.clear();
     }
 }
