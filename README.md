@@ -96,3 +96,18 @@ Ubuntu 24.04 / GNOME 46 双猫桌面。每天 07:00 切换白猫和浅蓝色，1
 LIU 应用或同步主题时会更新已绑定的日夜版本。需要支持此属性的桌面图标管理器，例如 DING。
 运行 `/usr/bin/python3 liu.py unpin-home` 或恢复原始主题（`original`）可解除绑定。
 手动更换或清除自定义图标后，自动同步会停止跟随。无需增加后台进程。
+
+### V0.4 控制中心
+
+在项目根目录用普通用户运行 `./install-control-center.py`，然后在“显示应用”中搜索“LIU 控制中心”，或运行 `gtk-launch local.liuos.ControlCenter`。安装需要 desktop-file-utils。应用写入用户数据目录下的 liu-os-v04，入口写入 applications。保留原双猫主题管理器和已有定时器。重复安装内容一致时复用，文件不同则停止，不自动覆盖。没有新增后台服务。
+
+本机使用的无动画设置可按需在 GNOME 46 + Ubuntu Dock + Tiling Assistant 上复现。先记录原值以便恢复。九宫格需要保留原生调用路径，单独关闭 animate-show-apps 在部分版本上会导致点击无效。
+
+```sh
+gsettings set org.gnome.desktop.interface enable-animations false
+gsettings set org.gnome.shell.extensions.dash-to-dock animation-time 0.0
+gsettings set org.gnome.shell.extensions.dash-to-dock dance-urgent-applications false
+gsettings set org.gnome.shell.extensions.dash-to-dock animate-show-apps true
+gsettings set org.gnome.shell.extensions.tiling-assistant enable-tile-animations false
+gsettings set org.gnome.shell.extensions.tiling-assistant enable-untile-animations false
+```
