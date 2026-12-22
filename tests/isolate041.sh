@@ -4,6 +4,11 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 echo "$out"
+if [[ ${1:-} == --baseline041 ]]; then
+    shift
+    mkdir "$out/old"
+    git archive f19f221 | tar -x -C "$out/old"
+fi
 mkdir "$out"/{home,run}
 chmod 700 "$out/run"
 grep -vE '^(liu|liu-test):' /etc/passwd > "$out/passwd"
