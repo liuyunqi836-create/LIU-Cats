@@ -11,6 +11,8 @@ with tempfile.TemporaryDirectory() as t:
         assert not ctl.called
         f=UNITDIR/'liu-os.timer'
         original=f.read_bytes()
+        assert b'OnStartupSec' not in original and b'Persistent=yes' in original
+        assert 'WantedBy=graphical-session.target' in (UNITDIR/'liu-os.service').read_text()
         ctl.side_effect=[None,None,RuntimeError('restart'),None,None,None]
         try: schedule(dict(DEFAULT,day='08:00'))
         except RuntimeError: pass

@@ -27,7 +27,7 @@ def check():
         profile=root/'profile'
         profile.write_text(f'file-db:{root}/db\n')
         out=subprocess.check_output(['gsettings','get','org.gnome.login-screen','logo'],
-                                    env=dict(os.environ,DCONF_PROFILE=str(profile)),text=True)
+                                    env=dict(os.environ,DCONF_PROFILE=str(profile),GSETTINGS_BACKEND='dconf'),text=True)
         if out.strip()!=repr(str(LOGO)): raise RuntimeError('GDM logo conflict')
         print('SVG and dconf OK')
 

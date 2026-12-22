@@ -36,7 +36,6 @@ Description=LIU OS local schedule
 [Timer]
 {lines}OnClockChange=yes
 OnTimezoneChange=yes
-OnStartupSec=5
 Persistent=yes
 AccuracySec=1s
 [Install]
