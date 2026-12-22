@@ -1,3 +1,40 @@
+# V0.4.1 · 最终验收记录（部分通过）
+
+Ubuntu 24.04.5 LTS，GNOME Shell 46.0，Mutter 46.2。测试安装到临时目录。未对日用桌面执行更新、注销、锁屏、重启、挂起或物理设备改路。
+
+[日间首页](docs/v041/day.png) · [夜间首页](docs/v041/night.png) · [外观页](docs/v041/night-appearance.png) · [窄屏首页](docs/v041/narrow-0.png) · [窄屏外观](docs/v041/narrow-1.png) · [窄屏电源](docs/v041/narrow-5.png)
+
+以上是实际 GTK 窗口在 Xvfb 的截图。未用 Xvfb 代替硬件测量。
+
+|项目|实际结果|
+|---|---|
+|安装、重复安装、卸载、重装|[命名空间临时用户 liu-test，UID 1041](docs/v041/install.log) 通过。额外文件、符号链接和在用单元阻止破坏性操作。临时目录重建 f6a0f21 和 e5fb150 两个安装包，均成功备份升级。|
+|配置备份与恢复|[独立进程回读](docs/v041/install.log) 通过。过期表单、备份篡改、偏好外部修改均被拒绝。旧版事务故障与定时器回归见 [verify](docs/v041/verify.log)。未测试整机重启。|
+|X11、日夜、窄窗口|[已安装程序](docs/v041/account-x11.log) 通过无总线 X11 测试。另有 [独立会话](docs/v041/window.log) 实测日夜各三档、七个页面、连续切换、侧栏折叠、关闭后线程退出。截图画布 380×640，内容 370×630。九宫格两次点击 [关闭→打开→关闭](docs/v041/grid.log)。|
+|Wayland|[独立无头 Shell](docs/v041/wayland.log) 显示页识别 1280×720 主屏和右侧 1024×768 屏，窗口可关闭。另跑 [扩展对照](docs/v041/shell.log)，同 UID 独立总线。|
+|网络和蓝牙|[日用会话只读](docs/v041/hardware.log) Wi-Fi、有线均连接，最终扫描 27 项，蓝牙开启、一个已配对设备。未测配对、断开重连或认证。|
+|显示和声音|物理内屏 1920×1080、60 Hz、100%。读到 4 个输出和 2 个输入，默认设备存在。[隔离 PipeWire](docs/v041/audio.log) 两个输出和两个输入的默认设备切换、35% 音量、静音与恢复通过。物理改路、分辨率切换、双屏未测。|
+|电池与恢复|UPower 末次采样 82%，使用电池。休眠恢复和重启恢复未测。|
+|GDM 与锁屏|[资源检查](docs/v041/hardware.log) gdm.css 引用的猫图与卡片均可解码。离线 logo SVG 与 dconf 校验通过。锁屏启用，背景与项目静态原图一致。未实测真实登录、退出和锁屏解锁。|
+
+复测命令见下。最后一项仅读取本机状态。显示测试需可用的 GNOME 和虚拟显示依赖。
+
+```bash
+bash tests/isolate041.sh bash tests/install041.sh
+bash tests/isolate041.sh bash tests/account041.sh
+bash tests/verify.sh
+bash tests/center.sh
+bash tests/control_wayland.sh
+bash tests/control_audio.sh
+bash tests/control_grid.sh
+bash tests/compare041.sh native 03 041
+PYTHONPATH=. /usr/bin/python3 tests/status041.py
+```
+
+[性能口径与样本](docs/LIU_OS_PERFORMANCE.md) · [黑屏、启动时间线与未测项](KNOWN_ISSUES.md)
+
+---
+
 # 静态桌面回归
 
 三档配置与 static、random、dynamic 共九种组合在已安装的引擎中均选取静态图片，并计划关闭动画。verify.sh、center.sh 和 control_grid.sh 通过。桌面设置已回读，Dock 跳动和两个平铺动画键关闭，动画时长为零。登录禁用设置及锁文件通过 no-fade.sh check，未注销实测。第三方应用内部动效不受保证。

@@ -1,3 +1,16 @@
+# V0.4.1 · 控制中心稳定性修复
+
+|提交|修改文件与作用|
+|---|---|
+|3f46475|engine/schedule.py、tests/timer.py 移除冗余启动触发并验证日历保留。system/gdm/brand.py 固定离线检查使用 dconf。|
+|d45d268|install-control-center.py、README.md、tests/install041.sh、tests/isolate041.sh 新增安装清单校验、已知版本升级、可逆卸载和临时账户测试。|
+|a6782d3|center/app.py、center/backend.py、tests/control_settings.py、tests/control_window.py 取消过期排队任务、退出等待线程、回读设置、拦截过期表单、精简首页、窄屏重排并限制图片缓存。|
+|1eafa4d|tests/account041.sh、tests/compare041.sh、tests/sample041.py、tests/status041.py 和 docs/v041 下的截图与日志。|
+
+更新 PROJECT_STATUS.md、TEST_REPORT.md、KNOWN_ISSUES.md、CHANGELOG.md、docs/LIU_OS_PERFORMANCE.md。control-center.py 保持普通用户启动和拒绝 root 的原逻辑。提交和文件明细可用 `git log --oneline e5fb150..HEAD` 与 `git diff --name-status e5fb150..HEAD` 查看。
+
+---
+
 # 静态桌面更新
 
 移除壁纸轮播生成器、播放方式和控制中心动画开关。旧动态与随机配置按静态图片解析。保持日夜定时和九宫格原生路径。
