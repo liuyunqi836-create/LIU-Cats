@@ -88,3 +88,11 @@ Ubuntu 24.04 / GNOME 46 双猫桌面。每天 07:00 切换白猫和浅蓝色，1
 仅针对 UTC+8、硬件时钟使用 UTC、无启动解密提示、未配置 default.plymouth 的 Ubuntu GRUB + initramfs-tools 系统。尚未实机重启验证。请先检查 boot.sh 和启动配置。脚本会添加 splash 参数并更新 initramfs 和 GRUB。开机时按时间选择壁纸，以明暗渐变呈现呼吸效果。
 
 安装用 `sudo bash boot.sh`，还原用 `sudo bash boot.sh undo`。没有自动重启。
+
+### 单独固定双猫主目录图标
+
+安装 LIU 图标后，运行 `/usr/bin/python3 liu.py pin-home`。主目录通过 GVfs 的
+`metadata::custom-icon` 使用双猫 SVG，Ubuntu 快捷开关改写全局图标主题时仍可显示。
+LIU 应用或同步主题时会更新已绑定的日夜版本。需要支持此属性的桌面图标管理器，例如 DING。
+运行 `/usr/bin/python3 liu.py unpin-home` 或恢复原始主题（`original`）可解除绑定。
+手动更换或清除自定义图标后，自动同步会停止跟随。无需增加后台进程。

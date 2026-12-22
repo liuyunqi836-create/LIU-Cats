@@ -57,3 +57,29 @@ def install():
                 (root/path).write_text(data)
             if os.path.lexists(dest): raise FileExistsError(dest)
             root.rename(dest)
+
+
+def sync_home(period, *, pin=False, home=None):
+    """Only follow day/night for an explicitly pinned LIU home icon."""
+    from gi.repository import Gio
+    attr = 'metadata::custom-icon'
+    if home is None:
+        home = Gio.File.new_for_path(str(HOME))
+    paths = {p: BASE_ICONS/name(p)/'scalable/places/user-home.svg' for p in COLORS}
+    existing = home.query_info(attr, 0, None).get_attribute_string(attr)
+    if existing not in {path.as_uri() for path in paths.values()}:
+        if not pin:
+            return
+        if existing:
+            raise ValueError('保留已有的主目录自定义图标')
+    if period is None:
+        info = Gio.FileInfo()
+        info.set_attribute(attr, Gio.FileAttributeType.INVALID, 0)
+        home.set_attributes_from_info(info, 0, None)
+        return
+    path = paths[period]
+    if existing == path.as_uri():
+        return
+    if path.is_symlink() or path.read_bytes() != Path(__file__).with_name(f'home-{period}.svg').read_bytes():
+        raise ValueError('双猫原图校验失败')
+    home.set_attribute_string(attr, path.as_uri(), 0, None)

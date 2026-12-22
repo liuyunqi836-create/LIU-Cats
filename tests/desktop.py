@@ -46,3 +46,28 @@ with tempfile.TemporaryDirectory() as td:
     else: raise AssertionError('overwrote external theme')
     assert file.read_text()=='external'
     print('PASS palette, icons, migration, 4 positions, 2 modes, native lock URI, pin conflicts')
+    from unittest.mock import Mock
+    home = Mock()
+    get = home.query_info.return_value.get_attribute_string
+    get.return_value = None
+    icons.sync_home('day', home=home)
+    home.set_attribute_string.assert_not_called()
+    icons.sync_home('day', home=home, pin=True)
+    get.return_value = home.set_attribute_string.call_args.args[1]
+    assert 'LIU-03-Day/' in get.return_value
+    put(I+'/icon-theme', 'Yaru-blue')
+    assert I+'/icon-theme' not in protect(plan(DEFAULT))
+    icons.sync_home('night', home=home)
+    assert 'LIU-03-Night/' in home.set_attribute_string.call_args.args[1]
+    icons.sync_home(None, home=home)
+    home.set_attributes_from_info.assert_called_once()
+    get.return_value = 'file:///personal.svg'
+    home.reset_mock()
+    icons.sync_home('night', home=home)
+    icons.sync_home(None, home=home)
+    try: icons.sync_home('day', pin=True, home=home)
+    except ValueError: pass
+    else: raise AssertionError('replaced personal icon')
+    home.set_attribute_string.assert_not_called()
+    home.set_attributes_from_info.assert_not_called()
+    print('PASS independent home pin, Yaru fallback, personal icon protection')

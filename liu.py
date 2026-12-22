@@ -20,7 +20,7 @@ def legacy():
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('action',choices='gui recover sync apply reset export import backup restore add list icons glass stop original'.split(),default='gui',nargs='?')
+    ap.add_argument('action',choices='gui recover sync apply reset export import backup restore add list icons pin-home unpin-home glass stop original'.split(),default='gui',nargs='?')
     ap.add_argument('args',nargs='*')
     ap.add_argument('--no-timer',action='store_true')
     a=ap.parse_args()
@@ -42,6 +42,9 @@ def main():
     if cmd=='icons':
         from engine.icons import install
         return install()
+    if cmd in ('pin-home', 'unpin-home'):
+        from engine.icons import sync_home
+        return sync_home(periods(c)[0] if cmd=='pin-home' else None, pin=cmd=='pin-home')
     if cmd=='glass': return setup_glass()
     if cmd=='list': return print(*library(args[0]),sep='\n')
     if cmd=='add': return print(add(args[0],Path(args[1])))
@@ -81,6 +84,11 @@ def main():
             write(CONFIG,snapshot['config'])
         for name in ('original','last'):
             (STATE/(name+'.json')).rename(STATE/f'{name}-{time.time_ns()}.json')
+    from engine.icons import sync_home
+    try:
+        sync_home(None if cmd=="original" else periods(c)[0])
+    except (GLib.Error, OSError, ValueError) as error:
+        print("主题已应用，主目录图标未同步", error, file=sys.stderr)
     print(cmd,c['profile'],*periods(c))
 
 if __name__=='__main__':
