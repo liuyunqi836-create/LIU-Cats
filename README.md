@@ -97,7 +97,7 @@ LIU 应用或同步主题时会更新已绑定的日夜版本。需要支持此�
 运行 `/usr/bin/python3 liu.py unpin-home` 或恢复原始主题（`original`）可解除绑定。
 手动更换或清除自定义图标后，自动同步会停止跟随。无需增加后台进程。
 
-### V0.4 控制中心
+### V0.4.1 控制中心
 
 在项目根目录用普通用户运行 `./install-control-center.py`，然后在“显示应用”中搜索“LIU 控制中心”，或运行 `gtk-launch local.liuos.ControlCenter`。安装需要 desktop-file-utils。应用写入用户数据目录下的 liu-os-v04，入口写入 applications。保留原双猫主题管理器和已有定时器。重复安装内容一致时复用，文件不同则停止，不自动覆盖。没有新增后台服务。
 
@@ -111,3 +111,13 @@ gsettings set org.gnome.shell.extensions.dash-to-dock animate-show-apps true
 gsettings set org.gnome.shell.extensions.tiling-assistant enable-tile-animations false
 gsettings set org.gnome.shell.extensions.tiling-assistant enable-untile-animations false
 ```
+
+#### 已有 V0.4 安装
+
+关闭控制中心后在仓库目录执行。以下命令按需要单独选择。
+
+- `./install-control-center.py upgrade` 支持原版 f6a0f21 和包含菜单修复的 e5fb150。先按文件内容匹配旧版，将旧目录移至同一数据目录下的私有备份，再安装新版。遇到自定义文件或同名链接时停止。
+- `./install-control-center.py uninstall` 将受管应用和入口移入私有备份，保留配置、桌面扩展和壁纸。若定时器或当前背景依赖此目录，则拒绝移动，需先迁移这些依赖。不会自动停止服务。
+- 若要撤销升级，先确认没有依赖新目录的任务。保留新目录，将其改名，再将升级时输出的备份目录中的 app 移回原位置。升级前后的入口相同。恢复卸载则还需把备份中的 local.liuos.ControlCenter.desktop 移回用户 applications 目录。不得覆盖后来修改的文件。
+
+原有 V0.3 托管定时器继续使用 V0.3 引擎，安装控制中心不会改写它。
