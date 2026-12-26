@@ -48,18 +48,17 @@ Working branch: `feature/liu-os-nothing-minimal`
 - Reuse LIU theme engine, settings persistence, backup/restore and installation protections.
 - Implement the new visual system by adapting LIU's own CSS/theme tokens and existing Shell extension rather than adding another dock, widget daemon or desktop shell.
 
-## 3. Licensing gate
+## 3. Licensing decision — GPL-3.0
 
-The inspected LIU-Cats branch has no root `LICENSE` file. The selected upstream Nothing-inspired repositories above use GPL-3.0.
+The project owner selected **GNU GPL version 3** for LIU OS. The root `LICENSE` now contains the complete GPL-3.0 text. The upstream reuse register is maintained in `THIRD_PARTY_NOTICES.md`.
 
-Before copying or adapting GPL-3.0 source into LIU-Cats, the owner must choose and document a compatible licensing strategy for LIU OS. If GPL-3.0 code is incorporated into a combined derivative work and distributed, GPL obligations may apply to the covered work. Do not assume that adding an attribution note alone is sufficient.
+When distributing a modified covered work, preserve copyright and license notices, mark modifications and relevant dates, provide the corresponding source under GPL-3.0, and satisfy the applicable notice/source requirements. A separate aggregate of independent programs is not automatically one combined covered work; assess the actual technical integration and distribution. See the GPL text and the GNU guidance; this project note is not legal advice.
 
-Until the license decision is made:
-- Do not copy upstream source files or assets.
 - Do not remove upstream copyright or license notices.
-- Do not use Nothing company logos, proprietary fonts, official wallpapers or trademark assets.
-- Original LIU code may implement general visual ideas independently, without copying protected source expression.
-- Record upstream URL, exact commit, source paths, license and modifications for any later approved port.
+- Do not use Nothing company logos, proprietary fonts, official wallpapers or trademark assets without separate permission.
+- For each copied/adapted file, record upstream repository, immutable commit, source path, original copyright, license, modification date and summary in `THIRD_PARTY_NOTICES.md`.
+- The currently selected dot-ui-linux upstream targets GNOME Shell 48–50; LIU OS targets GNOME 46. Do not transplant GNOME 50 extension code without API compatibility work.
+- No upstream code or asset files have been copied yet. The first visual pass changes LIU-owned code only.
 
 ## 4. Proposed minimal design system
 
