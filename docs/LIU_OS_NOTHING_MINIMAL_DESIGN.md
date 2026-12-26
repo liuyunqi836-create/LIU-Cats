@@ -42,6 +42,18 @@ Working branch: `feature/liu-os-nothing-minimal`
 - README describes frosted-glass panels, Eww dashboards and Conky; this conflicts with the user's explicit no-transparency and lightweight preferences.
 - Decision: visual reference only; not the preferred source for implementation.
 
+
+### E. vinceliuice/MacTahoe-gtk-theme
+- URL: https://github.com/vinceliuice/MacTahoe-gtk-theme
+- Inspected main tree commit: \`1e45e19f510edb8cde18fa84d6cd5319f60b086b\`.
+- License: MIT (\`COPYING\`); README says the theme is based on WhiteSur GTK Theme and the notice names WhiteSur Developers. Preserve the exact upstream copyright and MIT permission notice if any source/assets are reused.
+- Scope: GTK application widget theme, not a full desktop OS or NothingOS shell.
+- Useful areas: GTK widget states, menus, entries, switches, light/dark variants, GTK3/GTK4 assets and palette organization. It may help make LIU Control Center and Nautilus feel more polished.
+- Upstream supports a \`solid\` opacity variant, but also offers transparent/blur variants and recommends Blur My Shell. LIU OS must use only solid/opaque styling; do not use \`--blur\`, Blur My Shell, panel opacity, GDM modifications or transparency.
+- The upstream README warns that its libadwaita workaround overwrites the user's GTK4 configuration and is imperfect. Do not run its installer or overwrite \`~/.config/gtk-4.0\`; extract and port only reviewed CSS/assets into LIU-owned theme resources.
+- Compatibility must be tested on Ubuntu 24.04 / GNOME 46, including GTK4/libadwaita. No source files/assets copied yet.
+- Decision: add as a strong candidate for the GTK/control-center visual layer, while retaining LIU's Nothing-inspired monochrome layout and blue identity. Do not turn LIU OS into a macOS clone.
+
 ### D. Existing LIU OS components
 - Keep `engine/`, `desktop/`, `center/` and all existing dual-cat behavior.
 - Keep Ubuntu Dock / Nautilus / GNOME native services rather than replacing them.
