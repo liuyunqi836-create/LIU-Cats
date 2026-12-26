@@ -66,6 +66,16 @@ Its README targets GNOME Shell 48–50, so do not copy its extension JS into GNO
 Inspect only relevant theme files from:
 - https://github.com/harshyad24/dot-ui-linux
 - https://github.com/HyenaDesign/nothingos-gnome-manjaro
+- https://github.com/vinceliuice/MacTahoe-gtk-theme (inspected main tree commit 1e45e19f510edb8cde18fa84d6cd5319f60b086b; MIT license in COPYING; README says based on WhiteSur GTK Theme).
+
+MacTahoe-specific rules:
+- Treat it as a GTK application theme reference, not as a complete desktop shell or NothingOS clone.
+- Evaluate only opaque/solid variants for GTK3/GTK4 widgets, menus, entries, switches and control-center styling.
+- Never run its installer on the LIU OS host; do not overwrite ~/.config/gtk-4.0.
+- Do not use --blur, Blur My Shell, transparent panel opacity, GDM tweaks or any blur/transparency dependency.
+- Check GTK4/libadwaita compatibility and appearance on Ubuntu 24.04 / GNOME 46 before adapting any file.
+- If copying/adapting source/assets, preserve MIT notices and WhiteSur Developers copyright as present in upstream files, mark modifications/date, and record exact upstream commit/path in THIRD_PARTY_NOTICES.md.
+- Do not import its macOS logos, wallpaper, trademarked branding or convert LIU OS into a macOS clone.
 
 Create a file-by-file reuse matrix with:
 - upstream immutable commit
