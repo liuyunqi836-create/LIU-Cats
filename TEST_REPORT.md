@@ -163,3 +163,10 @@ Ubuntu 24.04.5 LTS，GNOME Shell 46.0，内核 6.8.0-155-generic，libadwaita 1.
 |lsinitramfs 与配置路径核对|文件已入镜像|未重启、未运行 boot.sh|
 
 初次模拟缺 grep 且误取 GSettings 第三个参数，修正测试替身后 5/5 符合基线断言。测试以临时 HOME、受限 PATH 和替身隔离，不验证真实键值、旧用户备份、系统授权和 GUI。修复缺陷后应反转缺陷断言。未测部分包括三档性能、X11、真机登录、桌面撤销、VM 引导、升级与 ISO。不能据此批准发行。
+
+
+# LIU OS Nothing-inspired visual pass · pending validation
+
+Branch: `feature/liu-os-nothing-minimal`. The initial code pass updates the shared day/night palette, generated Shell stylesheet and existing LIU Shell extension. The extension no longer attaches blur effects or watches Dock actors; it still retains the LIU brand menu and responds to theme/high-contrast changes. Existing blur/radius configuration keys are intentionally ignored for backward compatibility.
+
+**Not yet tested:** Python syntax and CSS regeneration on Ubuntu 24.04, GNOME Shell 46 extension enable/disable, Wayland and X11 screenshots, GTK4/libadwaita rendering, day/night switching, upgrade/rollback, and resource comparison. Do not deploy this branch to the daily-use account until these checks pass.
