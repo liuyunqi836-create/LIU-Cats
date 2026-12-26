@@ -1,3 +1,15 @@
+# LIU OS Nothing-inspired minimal desktop · first implementation pass
+
+- Owner selected GPL-3.0; added root LICENSE and THIRD_PARTY_NOTICES.md.
+- Created branch feature/liu-os-nothing-minimal from V0.4.2 commit 90e5568.
+- Updated engine/design.py with a shared opaque LIU Day/LIU Night palette, reduced corner radius and Nothing-inspired restrained monochrome styling while retaining the LIU light-blue identity.
+- Updated desktop/glass/shell.css.in and generated desktop/glass/stylesheet.css: solid top panel, compact controls, restrained separators, smaller radii and no shadows.
+- Updated desktop/glass/extension.js to preserve LIU brand menu and theme switching while removing runtime blur effects and actor watchers. Legacy blur/radius config values remain readable but are ignored.
+- No upstream source or artwork copied in this pass. dot-ui-linux is GNOME 50-era and requires a GNOME 46 compatibility port before extension code can be considered.
+- Not yet tested on a live GNOME 46 session. Run existing static, GTK, Shell extension, theme rollback and performance tests before deployment.
+
+---
+
 # V0.4.2 · 稳定性与验收
 
 - 9a68bd0 修改 install-control-center.py、tests/isolate041.sh，新增 tests/interrupt042.py。原子升级、权限检查、备份与中断重试。
