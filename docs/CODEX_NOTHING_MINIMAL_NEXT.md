@@ -4,7 +4,7 @@ Repository: https://github.com/liuyunqi836-create/LIU-Cats
 Working branch: feature/liu-os-nothing-minimal
 Base branch: feature/liu-os-stability-v042
 Base commit: 90e55687823540535bd7c87ad1f31e666a374b08
-Current owner direction: NothingOS-inspired, minimal layout, no transparency, preserve LIU Day/LIU Night.
+Current owner decision: use MacTahoe GTK Theme as the actual default GTK application theme; keep the existing NothingOS-inspired LIU Shell/Desktop design as a separate retained layer and fallback. No transparency/blur. Preserve LIU Day/LIU Night.
 License: GPL-3.0 (root LICENSE exists).
 
 ## 0. Safety and branch discipline
@@ -96,7 +96,29 @@ GPL-3.0 is approved. If copying/adapting a file:
 
 Prefer the smallest compatible GTK CSS or Shell theme-only resource. Avoid whole-project imports, full installers, widget extensions, blur code and GNOME 50-specific extension logic.
 
-## 5. Second visual pass — control center
+## 5. MacTahoe GTK theme integration — primary GTK application theme
+
+The owner explicitly chose MacTahoe GTK Theme for actual use, not merely as a reference.
+
+Upstream:
+- https://github.com/vinceliuice/MacTahoe-gtk-theme
+- Pin exact inspected commit: 1e45e19f510edb8cde18fa84d6cd5319f60b086b
+- License: MIT, upstream COPYING; README says based on WhiteSur GTK Theme.
+
+Implement as the default GTK application theme:
+- Integrate upstream as a pinned, traceable source (vendor directory or reproducible fetch/build step); never depend on unpinned latest main.
+- Preserve COPYING and all original copyright notices. Keep MIT and WhiteSur Developers attribution in THIRD_PARTY_NOTICES.md.
+- Use only opaque/solid variants. Do not expose blur/transparency variants in LIU settings.
+- Adapt light/dark palettes minimally to LIU Day (white/light-blue identity) and LIU Night (deep-navy identity), retaining MacTahoe widget styling.
+- Connect it to LIU's existing theme engine with reversible fallback to the previous GTK theme.
+- Never run upstream install.sh on the host. Do not overwrite ~/.config/gtk-4.0 globally or mutate the live developer session.
+- No Blur My Shell, --blur, translucent panel opacity, GDM tweaks, Apple logos or wallpapers.
+- Validate GTK3 and GTK4/libadwaita separately on Ubuntu 24.04 / GNOME 46. If libadwaita blocks complete theming, document the limitation and use supported application-level styling, not invasive global overrides.
+- Test light/dark switching and rollback to native GTK theme; report vendor size, dependencies and runtime cost.
+
+Keep the Nothing-inspired LIU Shell/Desktop as a separate retained layer: compact opaque panel, minimal desktop and restrained dot-matrix accent. MacTahoe is the GTK widget/application theme; do not turn LIU OS into a macOS clone.
+
+## 6. Second visual pass — control center
 After the first pass passes tests, improve center/app.py using existing GTK4/libadwaita APIs:
 - minimal monochrome hierarchy
 - compact left navigation
@@ -112,7 +134,7 @@ After the first pass passes tests, improve center/app.py using existing GTK4/lib
 
 Do not redesign all pages at once. First create screenshot baseline for each page and apply shared design tokens. Check contrast and scaling.
 
-## 6. Performance requirements
+## 7. Performance requirements
 Compare against base branch under same machine/session:
 - process count
 - memory/PSS of GNOME Shell and control center
@@ -121,7 +143,7 @@ Compare against base branch under same machine/session:
 - no new persistent process or frequent timer.
 No invented or estimated benchmark values.
 
-## 7. Deliverables
+## 8. Deliverables
 Update:
 - PROJECT_STATUS.md
 - TEST_REPORT.md
