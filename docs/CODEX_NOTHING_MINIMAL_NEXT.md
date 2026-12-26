@@ -1,0 +1,135 @@
+# Codex task — LIU OS Nothing-inspired minimal desktop validation and next pass
+
+Repository: https://github.com/liuyunqi836-create/LIU-Cats
+Working branch: feature/liu-os-nothing-minimal
+Base branch: feature/liu-os-stability-v042
+Base commit: 90e55687823540535bd7c87ad1f31e666a374b08
+Current owner direction: NothingOS-inspired, minimal layout, no transparency, preserve LIU Day/LIU Night.
+License: GPL-3.0 (root LICENSE exists).
+
+## 0. Safety and branch discipline
+- Start with git status, git branch --show-current, git log -5 --oneline.
+- Ensure you are on feature/liu-os-nothing-minimal. If not, stop and report; do not switch away from uncommitted user work.
+- Never modify main, never merge, never create a Release, never deploy to the daily-use account.
+- Keep all tests in temporary HOME / isolated X11 or Wayland sessions where possible.
+- Never change PAM, GDM authentication, EFI, GRUB, kernel, system services, or boot chain.
+- Do not delete historical features or settings. Preserve dual-cat scheduler, manual/automatic modes, backup/restore, Dock integration and control-center backend.
+
+## 1. Read project state
+Read:
+- PROJECT_STATUS.md
+- TEST_REPORT.md
+- KNOWN_ISSUES.md
+- CHANGELOG.md
+- docs/LIU_OS_NOTHING_MINIMAL_DESIGN.md
+- THIRD_PARTY_NOTICES.md
+- docs/LIU_OS_LIGHTWEIGHT_STANDARD.md
+- docs/LIU_OS_DESIGN_SYSTEM.md
+
+Inspect the current changes relative to 90e55687823540535bd7c87ad1f31e666a374b08.
+
+## 2. Validate first implementation before adding features
+Review:
+- engine/design.py
+- desktop/glass/shell.css.in
+- desktop/glass/stylesheet.css
+- desktop/glass/extension.js
+
+Run:
+- python3 -m py_compile engine/design.py
+- python3 -m engine.design
+- git diff -- desktop/glass/stylesheet.css (ensure generated output is stable and no unintended drift)
+- bash tests/verify.sh
+- bash tests/center.sh
+- bash tests/control_grid.sh
+- existing timer, backup/restore, install/uninstall and isolation tests.
+- GNOME Shell extension syntax validation and enable/disable in an isolated GNOME 46 session.
+- GTK4/libadwaita launch and page rendering in an isolated user session.
+- theme switch day → night → day, high-contrast handling, settings-file changes, extension disable/enable and rollback.
+
+Do not say a test passed unless its command actually ran and the result was observed. Record command, environment and exit status.
+
+## 3. Fix only verified regressions
+- Fix syntax, CSS generation, Shell lifecycle and theme state issues discovered above.
+- Do not restore blur or transparency.
+- Do not add a background daemon, polling loop, Conky, Eww, widgets, notch, AI assistant, telemetry, weather or phone integration.
+- Keep default Lite and static wallpaper.
+- Keep hover/pressed feedback subtle but surfaces fully opaque.
+- Ensure high-contrast mode is respected.
+- Ensure extension cleanup removes all owned signals, sources and UI elements.
+
+## 4. GNOME 46 compatibility and upstream source reuse
+The current upstream dot-ui-linux commit inspected was:
+3c7724c7fb7e2b62decc1f81cd9eea62f62afafb
+Its README targets GNOME Shell 48–50, so do not copy its extension JS into GNOME 46 without a documented API compatibility port.
+
+Inspect only relevant theme files from:
+- https://github.com/harshyad24/dot-ui-linux
+- https://github.com/HyenaDesign/nothingos-gnome-manjaro
+
+Create a file-by-file reuse matrix with:
+- upstream immutable commit
+- original path
+- license and copyright
+- GNOME/GTK version compatibility
+- whether the file is actually suitable for GNOME 46
+- proposed adaptation
+- runtime/dependency impact
+- copied/adapted/not-used status
+
+GPL-3.0 is approved. If copying/adapting a file:
+- preserve original copyright and license notices
+- mark that LIU OS modified it and include modification date
+- record exact upstream commit and original path in THIRD_PARTY_NOTICES.md
+- keep bundled fonts, icons, images and wallpapers under their own actual licenses
+- do not copy Nothing trademarks, logos or proprietary fonts/assets.
+
+Prefer the smallest compatible GTK CSS or Shell theme-only resource. Avoid whole-project imports, full installers, widget extensions, blur code and GNOME 50-specific extension logic.
+
+## 5. Second visual pass — control center
+After the first pass passes tests, improve center/app.py using existing GTK4/libadwaita APIs:
+- minimal monochrome hierarchy
+- compact left navigation
+- one content column
+- restrained separators
+- no wall of cards
+- no gradients, shadows, glass or transparency
+- keep current settings functions and backend behavior unchanged
+- preserve narrow-window behavior and keyboard accessibility
+- LIU Day: off-white/white, charcoal, restrained light blue
+- LIU Night: deep navy, off-white, restrained light blue
+- use Nothing-inspired dot-matrix motif only as a small original accent; do not require an external font package.
+
+Do not redesign all pages at once. First create screenshot baseline for each page and apply shared design tokens. Check contrast and scaling.
+
+## 6. Performance requirements
+Compare against base branch under same machine/session:
+- process count
+- memory/PSS of GNOME Shell and control center
+- idle CPU
+- cold launch and page-switch time
+- no new persistent process or frequent timer.
+No invented or estimated benchmark values.
+
+## 7. Deliverables
+Update:
+- PROJECT_STATUS.md
+- TEST_REPORT.md
+- CHANGELOG.md
+- KNOWN_ISSUES.md if any new issue appears
+- docs/LIU_OS_NOTHING_MINIMAL_DESIGN.md
+- THIRD_PARTY_NOTICES.md
+- docs/LIU_OS_PERFORMANCE.md
+
+Commit in small logical commits on feature/liu-os-nothing-minimal only.
+
+Final response must include:
+1. current branch and HEAD SHA
+2. exact files changed
+3. tests actually run and results
+4. screenshots for Day and Night plus control-center pages
+5. measured resource comparison
+6. upstream files reused and their attribution, or clearly state none were copied
+7. unresolved issues and next manual tests.
+
+The objective is a genuinely lightweight, polished LIU OS with Nothing-inspired visual restraint, not a feature-rich Nothing clone.
