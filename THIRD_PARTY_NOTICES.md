@@ -27,6 +27,18 @@ This file records third-party projects evaluated for LIU OS. Evaluation does not
 - Excluded by LIU OS design: frosted glass, Eww dashboards, Conky and unnecessary widget dependencies.
 - No source files or assets copied as of this notice.
 
+
+## MacTahoe-gtk-theme
+
+- Upstream: https://github.com/vinceliuice/MacTahoe-gtk-theme
+- Inspected branch: \`main\`; inspected tree commit: \`1e45e19f510edb8cde18fa84d6cd5319f60b086b\`.
+- License: MIT, from upstream \`COPYING\`; the notice identifies WhiteSur Developers (the project README states MacTahoe is based on WhiteSur GTK Theme).
+- Use in LIU OS: candidate GTK3/GTK4 widget styling reference, especially controls, menus, entries, switches, selection states and light/dark palette organization.
+- Relevant option: upstream installer documents a \`solid\` opacity variant; LIU OS must evaluate only opaque/solid styles and must not enable \`--blur\`, Blur My Shell, panel opacity, GDM tweaks or other transparency features.
+- Scope: GTK application theme only; it is not a replacement desktop shell or a drop-in NothingOS implementation. GTK4/libadwaita theming is documented by upstream as imperfect and can overwrite per-user GTK4 configuration, so do not run its installer or overwrite \`~/.config/gtk-4.0\` in LIU OS.
+- Compatibility: theme sources are SCSS and GTK assets; exact GTK 3/4 rendering must be tested on Ubuntu 24.04 / GNOME 46. Do not assume the theme's current main branch is pixel-perfect or fully supported on this target.
+- No source files or assets copied as of this notice.
+
 ## License and attribution policy
 
 LIU OS project source is released under GNU GPL version 3, subject to the rights held by the project contributors. Third-party files retain their original copyright and license notices. For every future copied or adapted file, record its upstream repository, immutable commit, original path, copyright holder, license, modification date, and a concise change description here or in a colocated notice.
