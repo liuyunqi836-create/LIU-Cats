@@ -9,8 +9,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 export default class Glass extends Extension {
     enable() {
-        this.targets = new Map();
-        this.watches = new Map();
         this.file = Gio.File.new_for_path(GLib.build_filenamev(
             [GLib.get_user_config_dir(), 'liu-os', 'settings.json']));
         this.monitor = this.file.monitor_file(Gio.FileMonitorFlags.NONE, null);
@@ -35,68 +33,47 @@ export default class Glass extends Extension {
         Main.panel.addToStatusArea('liu-os-brand', this.brand, 0, 'left');
         this.refresh();
     }
+
     queue() {
-        if (this.pending) GLib.Source.remove(this.pending);
+        if (this.pending)
+            GLib.Source.remove(this.pending);
         this.pending = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
             this.pending = 0;
             this.refresh();
             return GLib.SOURCE_REMOVE;
         });
     }
-    watch(actor, root = false) {
-        if (this.watches.has(actor)) return;
-        const visit = child => {
-            if (!root || child.name === 'dashtodockContainer')
-                this.watch(child);
-        };
-        const added = actor.connect('child-added', (_, child) => visit(child));
-        const gone = actor.connect('destroy', () => this.watches.delete(actor));
-        this.watches.set(actor, [added, gone]);
-        if (actor.has_style_class_name?.('dash-background')) this.blur(actor);
-        else actor.get_children().forEach(visit);
-    }
-    blur(actor) {
-        if (this.targets.has(actor)) return;
-        const effect = new Shell.BlurEffect({mode: Shell.BlurMode.BACKGROUND,
-            radius: this.radius, brightness: 0.92});
-        actor.add_effect(effect);
-        const id = actor.connect('destroy', () => this.targets.delete(actor));
-        this.targets.set(actor, [id,effect]);
-    }
-    clear() {
-        for (const [a, ids] of this.watches) ids.forEach(id => a.disconnect(id));
-        this.watches.clear();
-        for (const [a,[id,effect]] of this.targets) {
-            a.disconnect(id);
-            a.remove_effect(effect);
-        }
-        this.targets.clear();
+
+    clearPalette() {
         for (const name of ['liu-day', 'liu-night'])
             Main.uiGroup.remove_style_class_name(name);
     }
+
     refresh() {
-        this.clear();
-        if (this.access.get_boolean('high-contrast') || !this.file.query_exists(null)) return;
+        this.clearPalette();
+        if (this.access.get_boolean('high-contrast') || !this.file.query_exists(null))
+            return;
         try {
-            const c = JSON.parse(new TextDecoder().decode(this.file.load_contents(null)[1]));
-            const p = c.profiles[c.profile];
-            Main.uiGroup.add_style_class_name(this.settings.get_string('color-scheme') === 'prefer-dark' ? 'liu-night' : 'liu-day');
-            if (!p.blur || !p.radius || c.profile === 'lite') return;
-            this.radius = Math.min(48, Math.max(1,p.radius));
-            this.blur(Main.panel);
-            this.watch(Main.uiGroup,true);
+            // Keep the established settings schema readable for backward compatibility.
+            // Blur/radius values from older profiles are intentionally ignored:
+            // LIU OS's approved default design is fully opaque and effect-free.
+            JSON.parse(new TextDecoder().decode(this.file.load_contents(null)[1]));
+            Main.uiGroup.add_style_class_name(
+                this.settings.get_string('color-scheme') === 'prefer-dark' ? 'liu-night' : 'liu-day');
         } catch (e) {
-            this.clear();
+            this.clearPalette();
             console.error(e);
         }
     }
+
     disable() {
         this.monitor.cancel();
-        if (this.pending) GLib.Source.remove(this.pending);
+        if (this.pending)
+            GLib.Source.remove(this.pending);
         this.pending = 0;
         this.brand.destroy();
         this.access.disconnect(this.accessId);
         this.settings.disconnect(this.schemeId);
-        this.clear();
+        this.clearPalette();
     }
 }
