@@ -1,13 +1,14 @@
-.$mode #panel { background-color: $panel; color: $ink; }
-.$mode #panel .panel-button { color: $ink; }
+.$mode #panel { background-color: $panel; color: $ink; border-bottom: 1px solid $dock; }
+.$mode #panel .panel-button { color: $ink; border-radius: 6px; padding: 0 8px; }
 .$mode #panel .panel-button:hover { background-color: $hover; }
 .$mode #panel .panel-button:active { background-color: $press; }
-.$mode #panel .liu-brand { color: $accent; font-weight: bold; padding: 0 ${gap}px; }
+.$mode #panel .liu-brand { color: $accent; font-weight: 700; padding: 0 ${gap}px; letter-spacing: 0.02em; }
 .$mode #dashtodockContainer .dash-background { border-radius: ${radius}px; }
 .$mode .message, .$mode .notification-banner {
   border-radius: ${radius}px; background-color: $surface; color: $ink;
+  border: 1px solid $dock; box-shadow: none;
 }
-.$mode .message .message-title { color: $accent; font-weight: bold; }
+.$mode .message .message-title { color: $accent; font-weight: 700; }
 .$mode .message .message-body { color: $ink; }
 .$mode .message:hover { background-color: $dock; }
 .$mode #panel .panel-button#panelActivities .workspace-dot { background-color: $ink; }
