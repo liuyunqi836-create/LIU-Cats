@@ -1,3 +1,22 @@
+# Nothing-inspired minimal visual branch · experimental first pass
+
+Branch: `feature/liu-os-nothing-minimal`
+Base: `feature/liu-os-stability-v042` at `90e55687823540535bd7c87ad1f31e666a374b08`
+
+Owner-approved direction: NothingOS-inspired, minimal layout, no transparency; preserve LIU Day (white cat/light blue) and LIU Night (black cat/deep navy). GPL-3.0 selected; root `LICENSE` and `THIRD_PARTY_NOTICES.md` added.
+
+First implementation pass:
+- Updated `engine/design.py` shared day/night palette and reduced radius.
+- Updated `desktop/glass/shell.css.in` and generated stylesheet for opaque panels, compact controls and flat notifications.
+- Removed runtime blur effects and actor watchers from `desktop/glass/extension.js`; kept LIU brand menu and theme switching. Legacy blur settings are ignored for compatibility.
+- No third-party source or assets copied yet. GNOME 50 code from dot-ui-linux is not assumed compatible with Ubuntu 24.04 / GNOME 46.
+
+**Validation pending.** No claim of test success. Run Python syntax, CSS regeneration/diff, existing automated tests, GNOME Shell 46 enable/disable, GTK4/libadwaita rendering, Wayland/X11 screenshots, theme rollback and resource comparison in an isolated test account. Do not deploy to the daily-use account or merge to main until evidence is reviewed.
+
+[Design specification](docs/LIU_OS_NOTHING_MINIMAL_DESIGN.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Test report](TEST_REPORT.md) · [Change log](CHANGELOG.md)
+
+---
+
 # V0.4.2 · 稳定性专项，尚未正式通过
 
 基线 f19f221，分支 feature/liu-os-stability-v042。已修复安装器切换空窗、补强旧文件保护和音频设备回读。真机仅读取已安装 V0.4.1 的运行状态并短时扫描蓝牙。V0.4.2 测试安装仅发生在隔离环境。未改日用配置、认证、引导或主分支。
