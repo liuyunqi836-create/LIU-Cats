@@ -10,7 +10,7 @@ This file records third-party projects evaluated for LIU OS. Evaluation does not
 - Use in LIU OS: Nothing-inspired GNOME design and architecture reference only at this stage.
 - Compatibility: upstream README targets GNOME Shell 48–50 (Ubuntu 26.04 / GNOME 50 in its development environment); LIU OS targets Ubuntu 24.04 / GNOME 46. Porting requires API-by-API compatibility review.
 - Excluded by LIU OS design: Glass UI, blur, notch, widgets, Conky/Eww-style persistent UI, AI assistant, phone integration, LibreOffice extensions, and extra always-on services.
-- No source files or assets copied as of this notice.
+- Selected for integration, but no source files or assets copied yet; vendoring and runtime validation are pending.
 
 ## nothingos-gnome-manjaro
 
@@ -33,7 +33,7 @@ This file records third-party projects evaluated for LIU OS. Evaluation does not
 - Upstream: https://github.com/vinceliuice/MacTahoe-gtk-theme
 - Inspected branch: \`main\`; inspected tree commit: \`1e45e19f510edb8cde18fa84d6cd5319f60b086b\`.
 - License: MIT, from upstream \`COPYING\`; the notice identifies WhiteSur Developers (the project README states MacTahoe is based on WhiteSur GTK Theme).
-- Use in LIU OS: candidate GTK3/GTK4 widget styling reference, especially controls, menus, entries, switches, selection states and light/dark palette organization.
+- Use in LIU OS: owner-selected actual default GTK3/GTK4 widget/application theme, pinned to the inspected commit; retain it as a separate GTK layer alongside LIU's Nothing-inspired Shell/Desktop.
 - Relevant option: upstream installer documents a \`solid\` opacity variant; LIU OS must evaluate only opaque/solid styles and must not enable \`--blur\`, Blur My Shell, panel opacity, GDM tweaks or other transparency features.
 - Scope: GTK application theme only; it is not a replacement desktop shell or a drop-in NothingOS implementation. GTK4/libadwaita theming is documented by upstream as imperfect and can overwrite per-user GTK4 configuration, so do not run its installer or overwrite \`~/.config/gtk-4.0\` in LIU OS.
 - Compatibility: theme sources are SCSS and GTK assets; exact GTK 3/4 rendering must be tested on Ubuntu 24.04 / GNOME 46. Do not assume the theme's current main branch is pixel-perfect or fully supported on this target.
