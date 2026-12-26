@@ -1,6 +1,6 @@
 # LIU OS — Nothing-inspired Minimal Desktop Plan
 
-Status: design and upstream review only; no third-party source copied yet.
+Status: MacTahoe GTK theme selected for actual integration; source vendoring and runtime validation are pending.
 Target: Ubuntu 24.04 LTS / GNOME 46.
 Base branch: `feature/liu-os-stability-v042`
 Base commit: `90e55687823540535bd7c87ad1f31e666a374b08`
@@ -43,7 +43,7 @@ Working branch: `feature/liu-os-nothing-minimal`
 - Decision: visual reference only; not the preferred source for implementation.
 
 
-### E. vinceliuice/MacTahoe-gtk-theme
+### E. vinceliuice/MacTahoe-gtk-theme — selected primary GTK theme
 - URL: https://github.com/vinceliuice/MacTahoe-gtk-theme
 - Inspected main tree commit: \`1e45e19f510edb8cde18fa84d6cd5319f60b086b\`.
 - License: MIT (\`COPYING\`); README says the theme is based on WhiteSur GTK Theme and the notice names WhiteSur Developers. Preserve the exact upstream copyright and MIT permission notice if any source/assets are reused.
@@ -52,7 +52,7 @@ Working branch: `feature/liu-os-nothing-minimal`
 - Upstream supports a \`solid\` opacity variant, but also offers transparent/blur variants and recommends Blur My Shell. LIU OS must use only solid/opaque styling; do not use \`--blur\`, Blur My Shell, panel opacity, GDM modifications or transparency.
 - The upstream README warns that its libadwaita workaround overwrites the user's GTK4 configuration and is imperfect. Do not run its installer or overwrite \`~/.config/gtk-4.0\`; extract and port only reviewed CSS/assets into LIU-owned theme resources.
 - Compatibility must be tested on Ubuntu 24.04 / GNOME 46, including GTK4/libadwaita. No source files/assets copied yet.
-- Decision: add as a strong candidate for the GTK/control-center visual layer, while retaining LIU's Nothing-inspired monochrome layout and blue identity. Do not turn LIU OS into a macOS clone.
+- Owner decision: use MacTahoe as the actual default GTK application/widget theme, pinned to the inspected commit. Keep the LIU Nothing-inspired Shell/Desktop layer as a separate retained layer and fallback. Use opaque/solid variants only. Do not turn LIU OS into a macOS clone.
 
 ### D. Existing LIU OS components
 - Keep `engine/`, `desktop/`, `center/` and all existing dual-cat behavior.
@@ -72,8 +72,10 @@ When distributing a modified covered work, preserve copyright and license notice
 - The currently selected dot-ui-linux upstream targets GNOME Shell 48–50; LIU OS targets GNOME 46. Do not transplant GNOME 50 extension code without API compatibility work.
 - No upstream code or asset files have been copied yet. The first visual pass changes LIU-owned code only.
 
-## 4. Proposed minimal design system
+## 4. Combined visual system: MacTahoe GTK + retained Nothing-inspired LIU Shell
 
+- GTK applications and controls: use the pinned MacTahoe GTK theme as the actual default GTK theme, with original MIT notices retained. Adapt only the LIU Day/Night accent palette and opaque variants.
+- Shell/Desktop: retain LIU's Nothing-inspired minimal panel, compact Dock integration and sparse dot-matrix accent; do not replace it with MacTahoe's macOS shell treatment.
 - Typography: system font for UI; optional dot-matrix display face only for small decorative numerals if a separately licensed font is approved. Do not require a large font download.
 - Palette:
   - Day: off-white surface, light-blue accent, charcoal text.
